@@ -3,20 +3,21 @@
 [![iOS Build](https://github.com/Justagoodpizza/LumaClock/actions/workflows/ios.yml/badge.svg?branch=main)](https://github.com/Justagoodpizza/LumaClock/actions/workflows/ios.yml)
 [![Latest release](https://img.shields.io/github/v/release/Justagoodpizza/LumaClock?include_prereleases&label=latest%20release)](https://github.com/Justagoodpizza/LumaClock/releases/latest)
 
-A native SwiftUI clock for iPhone with live local weather, six animated color themes, a landscape dashboard, and a lock-screen mode.
+A native SwiftUI clock for iPhone and iPad with live local weather, six animated color themes, a landscape dashboard, and a lock-screen mode.
 
-> **Grab the app:** download the latest unsigned `.ipa` from [GitHub Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest), then re-sign it for your iPhone with a free or paid Apple ID (see [Install on your iPhone](#install-on-your-iphone)).
+> **Grab the app:** download the latest unsigned `.ipa` from [GitHub Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest), then re-sign it for your iPhone or iPad with a free or paid Apple ID (see [Install on your iPhone or iPad](#install-on-your-iphone-or-ipad)).
 
 ## What it does
 
 - **Live clock** — big rounded digits, date, seconds, and AM/PM, driven by SwiftUI's `TimelineView` with no hand-managed timers.
-- **Landscape mode** — rotate your iPhone sideways and the app rearranges into a side-by-side dashboard: clock and controls on the left, a scrollable weather card on the right, and a slim single-row theme dock along the bottom.
+- **Landscape mode** — rotate your iPhone or iPad sideways and the app rearranges into a side-by-side dashboard: clock and controls on the left, a scrollable weather card on the right, and a slim single-row theme dock along the bottom.
 - **Lock Screen mode** — tap **Lock Screen** in the top bar for a full-screen, lock-screen-style layout: the live digital clock above a real analog clock with sweeping hour and minute hands and a ticking second hand on the left, and live weather on the right, all sitting directly on the animated theme background with no card panels. Tap **Unlock** to return. It works in portrait and landscape and keeps the screen awake while shown.
+- **Lock Screen layout settings** — open the slider button in the top bar, then **Lock Screen Layout…**, to move the clock panel to either side, move the digital readout above or below the analog dial, and resize the digital clock, analog clock, and weather panel (with a one-tap reset). The layout applies immediately and is saved between launches.
 - **Real weather** — current temperature, "feels like", daily high/low, humidity, wind, sunrise/sunset, and a scrollable next-24-hours strip. It uses [Open-Meteo](https://open-meteo.com/), which needs no API key or account.
-- **Local or anywhere** — uses your iPhone's location when you allow it. If you decline, or want to check another place, search for any city or town.
+- **Local or anywhere** — uses your device's location when you allow it. If you decline, or want to check another place, search for any city or town.
 - **Six color moods** — Aurora, Sunset, Midnight, Tidal, Blossom, and Ember. Each theme changes the animated background orbs, glass cards, icons, text, and the selected-state accents.
 - **Dark Mode for every mood** — tap the moon **Dark** button in the mood dock (or turn on **Dark Mode** under the slider button in the top-right) and all six themes render in a darker variant: deeper backdrop, softer orbs, and ink-dark cards while keeping each theme's swatch and accent colors. Every theme can be either light or dark without changing its identity.
-- **Quick preferences** — switch between 12/24-hour time, °F/°C, and Dark Mode from the slider button in the top-right. Your theme, place, and preferences persist between launches.
+- **Quick preferences** — switch between 12/24-hour time, °F/°C, and Dark Mode and open the Lock Screen Layout settings from the slider button in the top-right. Your theme, place, layout, and preferences persist between launches.
 - **Thoughtful details** — pull to refresh, cached weather refreshed when the app returns after ten minutes, friendly error states, VoiceOver labels, and an animated background that respects Reduce Motion.
 
 ## Screenshots
@@ -36,14 +37,14 @@ The screenshot above was captured automatically by CI from the iOS Simulator run
 | **Blossom** | Soft violet with pink and lilac glow |
 | **Ember** | Charcoal ember with orange and gold light |
 
-## Install on your iPhone
+## Install on your iPhone or iPad
 
-The `.ipa` published here is **unsigned**, because signing an app for a physical iPhone requires your own Apple ID and team. iOS will not install an unsigned IPA by itself.
+The `.ipa` published here is **unsigned**, because signing an app for a physical device requires your own Apple ID and team. iOS will not install an unsigned IPA by itself.
 
 1. Download `LumaClock-<version>-unsigned.ipa` from [Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest).
 2. On a Mac or Windows PC, open the IPA with a sideloading tool such as [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/). You can also use Xcode on a Mac (see below).
 3. Sign it with your Apple ID. A free Apple ID works, but the app must be re-signed every seven days; a paid Apple Developer account signs for longer.
-4. On the iPhone, open **Settings → General → VPN & Device Management**, trust your developer certificate, then launch LumaClock.
+4. On the device, open **Settings → General → VPN & Device Management**, trust your developer certificate, then launch LumaClock.
 
 Each release includes a `.sha256` checksum next to the IPA.
 
@@ -57,11 +58,11 @@ cd LumaClock
 open LumaClock.xcodeproj
 ```
 
-Select the **LumaClock** scheme, pick your iPhone under Run destinations, choose your team under **Signing & Capabilities**, and press Run. If `LumaClock.xcodeproj` is ever missing or stale, regenerate it from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen && xcodegen generate`).
+Select the **LumaClock** scheme, pick your iPhone or iPad under Run destinations, choose your team under **Signing & Capabilities**, and press Run. If `LumaClock.xcodeproj` is ever missing or stale, regenerate it from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen && xcodegen generate`).
 
 ## How it is built
 
-- **SwiftUI**, iOS 17.0+, iPhone only, portrait and landscape. No third-party packages.
+- **SwiftUI**, iOS 17.0+, iPhone and iPad, portrait and landscape. No third-party packages.
 - **Pattern:** a small value-type model layer (`Models/`), services for networking and Core Location (`Services/`), one `@MainActor` observable store (`ViewModels/WeatherStore.swift`), and focused SwiftUI views (`Views/`).
 - **Time** is formatted with fixed-locale `DateFormatter` instances so 12/24-hour mode is consistent, and hourly labels use the forecast's own time zone. The analog clock's hand angles are computed by a small testable value type (`ClockHandAngles`) and mapped to the dial by `ClockDialGeometry.point(center:radius:degrees:)`, which is shared by ticks, numerals, and hands. The digital and analog clocks read from the same `TimelineView` date, so they can never disagree.
 - **Theme variants** live on `ClockTheme`: `darkVariant` keeps a theme's id, name, swatches, and accents while deepening its backdrop to 48% brightness and switching cards to ink-dark fills. `ClockTheme.theme(for:darkMode:)` resolves the active mood for every view.

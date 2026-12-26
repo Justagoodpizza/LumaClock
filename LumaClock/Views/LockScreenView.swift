@@ -1,12 +1,14 @@
 import SwiftUI
 import UIKit
 
-/// Full-screen, lock-screen-style clock: digital time and an analog dial on the left, weather on the right.
+/// Full-screen, lock-screen-style clock: digital time and an analog dial on one side, weather on the other.
+/// The panel order, sizes, and stacking order come from `layout` so the user can tune them from the settings menu.
 struct LockScreenView: View {
     @ObservedObject var weather: WeatherStore
     let theme: ClockTheme
     let uses24Hour: Bool
     let usesFahrenheit: Bool
+    let layout: LockScreenLayout
     let onUnlock: () -> Void
     let onChooseCity: () -> Void
     let onRetry: () -> Void
@@ -41,18 +43,25 @@ struct LockScreenView: View {
         let headerHeight: CGFloat = landscape ? 32 : 36
         let verticalSpacing: CGFloat = landscape ? 6 : 10
 
-        let contentWidth = max(220, availableWidth - horizontalPadding * 2)
+        // Cap the content width so the lock screen stays readable on tablets.
+        let contentWidth = min(max(220, availableWidth - horizontalPadding * 2), landscape ? 1240 : 760)
         let contentHeight = max(160, availableHeight - headerHeight - verticalSpacing - 8)
-        let leftWidth = (contentWidth - columnSpacing) * (landscape ? 0.46 : 0.47)
-        let rightWidth = contentWidth - columnSpacing - leftWidth
+        let clockWidth = (contentWidth - columnSpacing) * (landscape ? 0.46 : 0.47)
+        let weatherWidth = contentWidth - columnSpacing - clockWidth
+        let clockSideLeft = layout.clockSide == .left
 
         return VStack(spacing: verticalSpacing) {
             header(landscape: landscape)
                 .frame(width: contentWidth, height: headerHeight)
 
             HStack(alignment: .center, spacing: columnSpacing) {
-                clockPanel(width: leftWidth, height: contentHeight, landscape: landscape)
-                weatherPanel(width: rightWidth, height: contentHeight, landscape: landscape)
+                if clockSideLeft {
+                    clockPanel(width: clockWidth, height: contentHeight, landscape: landscape)
+                    weatherPanel(width: weatherWidth, height: contentHeight, landscape: landscape)
+                } else {
+                    weatherPanel(width: weatherWidth, height: contentHeight, landscape: landscape)
+                    clockPanel(width: clockWidth, height: contentHeight, landscape: landscape)
+                }
             }
             .frame(width: contentWidth, height: contentHeight)
         }
@@ -101,30 +110,46 @@ struct LockScreenView: View {
         let verticalPadding: CGFloat = landscape ? 10 : 16
         let innerWidth = max(64, width - horizontalPadding * 2)
         let innerHeight = max(120, height - verticalPadding * 2)
-        let timeSize = min(max(innerWidth * (landscape ? 0.22 : 0.36), 36), 70)
+        let timeSize = min(max(innerWidth * (landscape ? 0.22 : 0.36) * layout.digitalTimeScale, 36), 70)
         let spacing: CGFloat = landscape ? 8 : 20
         let estimatedDigitalHeight = 46 + timeSize * 1.2
         let analogBudget = innerHeight - estimatedDigitalHeight - spacing
-        let analogSide = max(70, min(innerWidth, analogBudget, landscape ? 190 : 210))
+        let cap = landscape ? 190 : 210
+        let analogSide = max(64, min(innerWidth * layout.analogScale, analogBudget, cap))
 
         // A single timeline drives both clocks so the analog hands and digital
         // readout always show the exact same instant.
         return TimelineView(.periodic(from: .now, by: 1.0)) { context in
             VStack(spacing: spacing) {
-                digitalClock(
-                    date: context.date,
-                    width: innerWidth,
-                    timeSize: timeSize,
-                    landscape: landscape
-                )
+                if layout.digitalOrder == .aboveAnalog {
+                    digitalClock(
+                        date: context.date,
+                        width: innerWidth,
+                        timeSize: timeSize,
+                        landscape: landscape
+                    )
 
-                AnalogClockView(theme: theme, date: context.date)
-                    .frame(width: analogSide, height: analogSide)
+                    analogClock(side: analogSide, date: context.date)
+                } else {
+                    analogClock(side: analogSide, date: context.date)
+
+                    digitalClock(
+                        date: context.date,
+                        width: innerWidth,
+                        timeSize: timeSize,
+                        landscape: landscape
+                    )
+                }
             }
             .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
             .frame(width: width, height: height)
         }
+    }
+
+    private func analogClock(side: CGFloat, date: Date) -> some View {
+        AnalogClockView(theme: theme, date: date)
+            .frame(width: side, height: side)
     }
 
     private func digitalClock(date: Date, width: CGFloat, timeSize: CGFloat, landscape: Bool) -> some View {
@@ -183,19 +208,21 @@ struct LockScreenView: View {
         let horizontalPadding: CGFloat = landscape ? 20 : 11
         let verticalPadding: CGFloat = landscape ? 12 : 16
         let innerWidth = max(80, width - horizontalPadding * 2)
-        let isWide = innerWidth >= 260
+        let isWide = innerWidth >= 260 && layout.weatherShowsFourColumns
+        let spacing = (isWide ? 10 : 14) * layout.weatherSpacingScale
+        let fontScale = layout.weatherFontScale
 
-        return VStack(alignment: .leading, spacing: isWide ? 10 : 14) {
+        return VStack(alignment: .leading, spacing: spacing) {
             placeButton(isWide: isWide)
 
             if let snapshot = weather.snapshot {
-                conditionsView(snapshot, isWide: isWide, innerWidth: innerWidth)
-                feelsAndRange(snapshot, isWide: isWide)
-                metricsGrid(snapshot, isWide: isWide)
+                conditionsView(snapshot, isWide: isWide, innerWidth: innerWidth, fontScale: fontScale)
+                feelsAndRange(snapshot, isWide: isWide, fontScale: fontScale)
+                metricsGrid(snapshot, isWide: isWide, fontScale: fontScale)
 
                 if let message = weather.errorMessage {
                     Text(message)
-                        .font(.system(size: 10.5, weight: .medium, design: .rounded))
+                        .font(.system(size: 10.5 * fontScale, weight: .medium, design: .rounded))
                         .foregroundStyle(theme.accentSecondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -247,13 +274,13 @@ struct LockScreenView: View {
         .accessibilityLabel("Change location. Current place: \(weather.placeName)")
     }
 
-    private func conditionsView(_ snapshot: WeatherSnapshot, isWide: Bool, innerWidth: CGFloat) -> some View {
+    private func conditionsView(_ snapshot: WeatherSnapshot, isWide: Bool, innerWidth: CGFloat, fontScale: CGFloat) -> some View {
         let condition = WeatherCodeMapper.condition(for: snapshot.weatherCode, isDay: snapshot.isDay)
         let temperatureSize: CGFloat = isWide
-            ? min(max(innerWidth * 0.19, 56), 82)
-            : min(max(innerWidth * 0.34, 44), 64)
-        let iconBox: CGFloat = isWide ? min(max(innerWidth * 0.21, 52), 76) : 56
-        let conditionSize: CGFloat = isWide ? 19 : 15
+            ? min(max(innerWidth * 0.19 * fontScale, 56), 92)
+            : min(max(innerWidth * 0.34 * fontScale, 44), 72)
+        let iconBox: CGFloat = (isWide ? min(max(innerWidth * 0.21, 52), 76) : 56) * fontScale
+        let conditionSize: CGFloat = (isWide ? 19 : 15) * fontScale
 
         return HStack(alignment: .center, spacing: 4) {
             VStack(alignment: .leading, spacing: 1) {
@@ -305,36 +332,36 @@ struct LockScreenView: View {
         }
     }
 
-    private func feelsAndRange(_ snapshot: WeatherSnapshot, isWide: Bool) -> some View {
+    private func feelsAndRange(_ snapshot: WeatherSnapshot, isWide: Bool, fontScale: CGFloat) -> some View {
         let feels = "Feels like \(WeatherUnits.temperature(snapshot.apparentC, usesFahrenheit: usesFahrenheit))"
         let range = "H \(WeatherUnits.temperature(snapshot.highC, usesFahrenheit: usesFahrenheit))  ·  L \(WeatherUnits.temperature(snapshot.lowC, usesFahrenheit: usesFahrenheit))"
 
         return Group {
             if isWide {
                 HStack(spacing: 8) {
-                    infoText(feels, isWide: isWide)
+                    infoText(feels, isWide: isWide, fontScale: fontScale)
                     Spacer(minLength: 4)
-                    infoText(range, isWide: isWide)
+                    infoText(range, isWide: isWide, fontScale: fontScale)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 3) {
-                    infoText(feels, isWide: isWide)
-                    infoText(range, isWide: isWide)
+                    infoText(feels, isWide: isWide, fontScale: fontScale)
+                    infoText(range, isWide: isWide, fontScale: fontScale)
                 }
             }
         }
     }
 
-    private func infoText(_ string: String, isWide: Bool) -> some View {
+    private func infoText(_ string: String, isWide: Bool, fontScale: CGFloat) -> some View {
         Text(string)
-            .font(.system(size: isWide ? 13.5 : 12.5, weight: .semibold, design: .rounded))
+            .font(.system(size: (isWide ? 13.5 : 12.5) * fontScale, weight: .semibold, design: .rounded))
             .monospacedDigit()
             .foregroundStyle(theme.secondaryText)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
     }
 
-    private func metricsGrid(_ snapshot: WeatherSnapshot, isWide: Bool) -> some View {
+    private func metricsGrid(_ snapshot: WeatherSnapshot, isWide: Bool, fontScale: CGFloat) -> some View {
         let columns = Array(
             repeating: GridItem(.flexible(), spacing: 6),
             count: isWide ? 4 : 2
@@ -344,41 +371,45 @@ struct LockScreenView: View {
             metricTile(
                 icon: "drop.fill",
                 value: "\(snapshot.humidity)%",
-                label: "Humidity"
+                label: "Humidity",
+                fontScale: fontScale
             )
             metricTile(
                 icon: "wind",
                 value: WeatherUnits.wind(snapshot.windKph, usesFahrenheit: usesFahrenheit),
-                label: "Wind"
+                label: "Wind",
+                fontScale: fontScale
             )
             metricTile(
                 icon: "sunrise.fill",
                 value: ClockFormatter.clockTime(snapshot.sunrise, timeZone: snapshot.timeZone, use24Hour: uses24Hour),
-                label: "Sunrise"
+                label: "Sunrise",
+                fontScale: fontScale
             )
             metricTile(
                 icon: "sunset.fill",
                 value: ClockFormatter.clockTime(snapshot.sunset, timeZone: snapshot.timeZone, use24Hour: uses24Hour),
-                label: "Sunset"
+                label: "Sunset",
+                fontScale: fontScale
             )
         }
     }
 
-    private func metricTile(icon: String, value: String, label: String) -> some View {
+    private func metricTile(icon: String, value: String, label: String, fontScale: CGFloat) -> some View {
         VStack(spacing: 3) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(size: 11 * fontScale, weight: .bold))
                 .foregroundStyle(theme.accent)
 
             Text(value)
-                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .font(.system(size: 14 * fontScale, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(theme.primaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
 
             Text(label.uppercased())
-                .font(.system(size: 8.5, weight: .heavy, design: .rounded))
+                .font(.system(size: 8.5 * fontScale, weight: .heavy, design: .rounded))
                 .tracking(0.8)
                 .foregroundStyle(theme.secondaryText)
                 .lineLimit(1)

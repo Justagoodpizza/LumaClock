@@ -8,14 +8,31 @@ struct ContentView: View {
     @AppStorage("luma.uses24Hour") private var uses24Hour = false
     @AppStorage("luma.usesFahrenheit") private var usesFahrenheit = true
     @AppStorage("luma.usesDarkMode") private var usesDarkMode = false
+    @AppStorage("luma.lockScreen.clockSide") private var lockScreenClockSide = "left"
+    @AppStorage("luma.lockScreen.digitalOrder") private var lockScreenDigitalOrder = "aboveAnalog"
+    @AppStorage("luma.lockScreen.digitalSize") private var lockScreenDigitalSize = "medium"
+    @AppStorage("luma.lockScreen.analogSize") private var lockScreenAnalogSize = "medium"
+    @AppStorage("luma.lockScreen.weatherSize") private var lockScreenWeatherSize = "medium"
 
     @State private var showCitySearch = false
+    @State private var showLockScreenSettings = false
     @State private var isLockScreen = false
     @Environment(\.scenePhase) private var scenePhase
 
     /// The active mood, resolved with the optional dark-mode treatment.
     private var theme: ClockTheme {
         ClockTheme.theme(for: themeID, darkMode: usesDarkMode)
+    }
+
+    /// The saved lock-screen layout, with fallbacks for anything not recognized.
+    private var lockScreenLayout: LockScreenLayout {
+        LockScreenLayout(
+            rawClockSide: lockScreenClockSide,
+            rawDigitalOrder: lockScreenDigitalOrder,
+            rawDigitalSize: lockScreenDigitalSize,
+            rawAnalogSize: lockScreenAnalogSize,
+            rawWeatherSize: lockScreenWeatherSize
+        )
     }
 
     /// Screenshot aid, passed by CI as `-luma.demoScreen lock|landscape|lockLandscape|dark|lockDark`.
@@ -39,6 +56,7 @@ struct ContentView: View {
                         theme: theme,
                         uses24Hour: uses24Hour,
                         usesFahrenheit: usesFahrenheit,
+                        layout: lockScreenLayout,
                         onUnlock: { isLockScreen = false },
                         onChooseCity: { showCitySearch = true },
                         onRetry: { Task { await weather.reload() } }
@@ -63,6 +81,7 @@ struct ContentView: View {
         .animation(.easeInOut(duration: 0.55), value: themeID)
         .animation(.easeInOut(duration: 0.45), value: usesDarkMode)
         .animation(.easeInOut(duration: 0.3), value: isLockScreen)
+        .animation(.easeInOut(duration: 0.45), value: lockScreenLayout)
         .preferredColorScheme(.dark)
         .tint(theme.accent)
         .task {
@@ -84,6 +103,16 @@ struct ContentView: View {
                 }
             )
         }
+        .sheet(isPresented: $showLockScreenSettings) {
+            LockScreenSettingsSheet(
+                theme: theme,
+                clockSideRaw: $lockScreenClockSide,
+                digitalOrderRaw: $lockScreenDigitalOrder,
+                digitalSizeRaw: $lockScreenDigitalSize,
+                analogSizeRaw: $lockScreenAnalogSize,
+                weatherSizeRaw: $lockScreenWeatherSize
+            )
+        }
     }
 
     // MARK: - Layouts
@@ -99,6 +128,8 @@ struct ContentView: View {
             .padding(.horizontal, 20)
             .padding(.top, 6)
             .padding(.bottom, 22)
+            .frame(maxWidth: 780)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
         .refreshable {
             await weather.reload()
@@ -124,6 +155,8 @@ struct ContentView: View {
         }
         .padding(.horizontal, 18)
         .padding(.top, 6)
+        .frame(maxWidth: 1180)
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 
     private func weatherCard(compact: Bool) -> some View {
@@ -195,6 +228,12 @@ struct ContentView: View {
                 }
 
                 Divider()
+
+                Button {
+                    showLockScreenSettings = true
+                } label: {
+                    Label("Lock Screen Layout…", systemImage: "rectangle.split.2x1")
+                }
 
                 Button {
                     Task { await weather.reload() }

@@ -328,6 +328,112 @@ final class WeatherPresentationTests: XCTestCase {
     }
 }
 
+final class LockScreenLayoutTests: XCTestCase {
+    func testDefaultLayoutMatchesClassicTwoPanelLayout() {
+        let layout = LockScreenLayout(
+            rawClockSide: "left",
+            rawDigitalOrder: "aboveAnalog",
+            rawDigitalSize: "medium",
+            rawAnalogSize: "medium",
+            rawWeatherSize: "medium"
+        )
+
+        XCTAssertEqual(layout.clockSide, .left)
+        XCTAssertEqual(layout.digitalOrder, .aboveAnalog)
+        XCTAssertEqual(layout.digitalSize, .medium)
+        XCTAssertEqual(layout.analogSize, .medium)
+        XCTAssertEqual(layout.weatherSize, .medium)
+        XCTAssertEqual(layout.digitalTimeScale, 1.0)
+        XCTAssertEqual(layout.analogScale, 1.0)
+        XCTAssertEqual(layout.weatherFontScale, 1.0)
+        XCTAssertEqual(layout.weatherSpacingScale, 1.0)
+        XCTAssertTrue(layout.weatherShowsFourColumns)
+    }
+
+    func testUnknownValuesFallBackToDefaults() {
+        let layout = LockScreenLayout(
+            rawClockSide: "bogus",
+            rawDigitalOrder: "bogus",
+            rawDigitalSize: "bogus",
+            rawAnalogSize: "bogus",
+            rawWeatherSize: "bogus"
+        )
+
+        XCTAssertEqual(layout.clockSide, .left)
+        XCTAssertEqual(layout.digitalOrder, .aboveAnalog)
+        XCTAssertEqual(layout.digitalSize, .medium)
+        XCTAssertEqual(layout.analogSize, .medium)
+        XCTAssertEqual(layout.weatherSize, .medium)
+    }
+
+    func testScaleFactorsIncreaseWithSize() {
+        let tiers: [LockScreenLayout.Size] = [.small, .medium, .large]
+        for index in 1..<tiers.count {
+            let layout = LockScreenLayout(
+                rawClockSide: "left",
+                rawDigitalOrder: "aboveAnalog",
+                rawDigitalSize: tiers[index].rawValue,
+                rawAnalogSize: tiers[index].rawValue,
+                rawWeatherSize: tiers[index].rawValue
+            )
+            let smallerLayout = LockScreenLayout(
+                rawClockSide: "left",
+                rawDigitalOrder: "aboveAnalog",
+                rawDigitalSize: tiers[index - 1].rawValue,
+                rawAnalogSize: tiers[index - 1].rawValue,
+                rawWeatherSize: tiers[index - 1].rawValue
+            )
+
+            XCTAssertGreaterThan(layout.digitalTimeScale, smallerLayout.digitalTimeScale)
+            XCTAssertGreaterThan(layout.analogScale, smallerLayout.analogScale)
+            XCTAssertGreaterThan(layout.weatherFontScale, smallerLayout.weatherFontScale)
+            XCTAssertGreaterThan(layout.weatherSpacingScale, smallerLayout.weatherSpacingScale)
+        }
+    }
+
+    func testRawValuesRoundTrip() {
+        for side in LockScreenLayout.ClockSide.allCases {
+            XCTAssertEqual(LockScreenLayout.ClockSide(rawValue: side.rawValue), side)
+        }
+        for order in LockScreenLayout.DigitalOrder.allCases {
+            XCTAssertEqual(LockScreenLayout.DigitalOrder(rawValue: order.rawValue), order)
+        }
+        for size in LockScreenLayout.Size.allCases {
+            XCTAssertEqual(LockScreenLayout.Size(rawValue: size.rawValue), size)
+        }
+        XCTAssertNil(LockScreenLayout.ClockSide(rawValue: "bogus"))
+        XCTAssertNil(LockScreenLayout.DigitalOrder(rawValue: "bogus"))
+        XCTAssertNil(LockScreenLayout.Size(rawValue: "bogus"))
+    }
+
+    func testWeatherCompactHidesFourColumns() {
+        let compact = LockScreenLayout(
+            rawClockSide: "left",
+            rawDigitalOrder: "aboveAnalog",
+            rawDigitalSize: "medium",
+            rawAnalogSize: "medium",
+            rawWeatherSize: "small"
+        )
+        let comfortable = LockScreenLayout(
+            rawClockSide: "left",
+            rawDigitalOrder: "aboveAnalog",
+            rawDigitalSize: "medium",
+            rawAnalogSize: "medium",
+            rawWeatherSize: "medium"
+        )
+
+        XCTAssertFalse(compact.weatherShowsFourColumns)
+        XCTAssertTrue(comfortable.weatherShowsFourColumns)
+    }
+
+    func testLayoutIsEquatable() {
+        let left = LockScreenLayout(clockSide: .left)
+        let right = LockScreenLayout(clockSide: .right)
+        XCTAssertNotEqual(left, right)
+        XCTAssertEqual(left, LockScreenLayout(clockSide: .left))
+    }
+}
+
 final class PlaceAndGeocodingTests: XCTestCase {
     func testPlaceStorageRoundTripAndClear() {
         let suiteName = "LumaClockTests.\(UUID().uuidString)"
