@@ -90,11 +90,12 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"
 
-          # On a version tag (v1.2.3) the release is v1.2.3; on main it is 1.0.0-main.N.
+          # On a version tag (v1.2.3) the release is v1.2.3; on main it is <MARKETING_VERSION>-main.<run>.
           if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == v* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           else
-            VERSION="1.0.0-main.${GITHUB_RUN_NUMBER}"
+            BASE_VERSION=$(sed -n 's/^[[:space:]]*MARKETING_VERSION: "\([^"]*\)".*/\1/p' project.yml | head -n 1)
+            VERSION="${BASE_VERSION:-1.0.1}-main.${GITHUB_RUN_NUMBER}"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
@@ -171,10 +172,22 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
+
+          # Seed a saved city so the screenshot reliably shows live weather, even
+          # when the simulator declines the location grant.
+          DATA_DIR="$(xcrun simctl get_app_container "$UDID" com.justagoodpizza.lumaclock data)"
+          PLACE_JSON='{"id":5128581,"name":"New York","admin1":"New York","country":"United States","countryCode":"US","latitude":40.7128,"longitude":-74.006}'
+          PLACE_HEX="$(printf '%s' "$PLACE_JSON" | xxd -p | tr -d '\n')"
+          PREF_DOMAIN="$DATA_DIR/Library/Preferences/com.justagoodpizza.lumaclock"
+          mkdir -p "$DATA_DIR/Library/Preferences"
+          xcrun simctl spawn "$UDID" defaults write "$PREF_DOMAIN" luma.savedPlace.v1 -data "$PLACE_HEX"
+          xcrun simctl spawn "$UDID" defaults read "$PREF_DOMAIN" luma.savedPlace.v1
+
+          # Best-effort location for any future run that clears the saved city.
           xcrun simctl privacy "$UDID" grant location com.justagoodpizza.lumaclock || true
           xcrun simctl location "$UDID" set 40.7128,-74.0060 || true
           xcrun simctl launch "$UDID" com.justagoodpizza.lumaclock
-          sleep 8
+          sleep 12
           xcrun simctl io "$UDID" screenshot build/screenshot/LumaClock.png
           ls -lh build/screenshot/LumaClock.png
 
