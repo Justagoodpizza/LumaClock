@@ -134,13 +134,12 @@ jobs:
           IPA="build/LumaClock-${VERSION}-unsigned.ipa"
           CHECKSUM="${IPA}.sha256"
           NOTES=$(cat <<EOF
-          **LumaClock ${VERSION}** — an unsigned iPhone build (iOS 17+) with live time, local weather, six animated color themes (now with Dark Mode), a landscape dashboard, and a frameless lock-screen mode.
+          **LumaClock ${VERSION}** — an unsigned iPhone and iPad build (iOS 17+) with live time, local weather, six animated color themes (with Dark Mode), a landscape dashboard, and a frameless lock-screen mode.
 
           ### Highlights
-          - **Dark Mode** — a new toggle in the mood dock (and under Display settings) deepens all six moods (Aurora, Sunset, Midnight, Tidal, Blossom, Ember) with a darker backdrop, softer glows, and ink-dark cards while keeping the accent colors of every mood.
-          - **Cleaner Lock Screen** — removed the frosted gray panels behind the digital clock, analog clock, and weather; everything now sits directly on the animated theme background.
-          - **Analog clock accuracy** — the hour, minute, and second hands share one degree-based dial geometry and tick from the same date as the digital readout, so the hands always match the time shown.
-          - Landscape mode, 12/24-hour time, °F/°C, city search, saved place, and all six color moods keep working in every mode.
+          - **Lock Screen layout settings** — a new settings menu moves the clock panel to either side, places the digital readout above or below the analog dial, and resizes the digital clock, analog clock, and weather panel, with a one-tap reset. Changes apply immediately and are remembered between launches.
+          - **iPad support** — the app now runs on iPad as well as iPhone, with content capped and centered so it stays readable at tablet widths in portrait and landscape.
+          - Everything from 1.2.0 carries over: Dark Mode for all six moods, the frameless Lock Screen, and analog hands that always match the digital readout.
 
           ### Download
           - \`LumaClock-${VERSION}-unsigned.ipa\`
@@ -150,7 +149,7 @@ jobs:
           This IPA is **unsigned**. iOS will not install it directly; re-sign it with your own Apple ID first:
           1. Download the IPA to your computer.
           2. Open it with [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/) and sign with a free or paid Apple ID.
-          3. On iPhone, trust the developer certificate in **Settings → General → VPN & Device Management**.
+          3. On your device, trust the developer certificate in **Settings → General → VPN & Device Management**.
 
           The app requests location only while in use to show local weather. You can decline and search for any city instead.
 

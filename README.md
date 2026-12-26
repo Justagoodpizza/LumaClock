@@ -95,7 +95,7 @@ The **iOS Build** workflow runs on every push to `main`, every pull request, and
 2. Picks the newest available iPhone Simulator runtime and runs the XCTest suite.
 3. Builds the Release app for `iphoneos` with code signing disabled.
 4. Packages `Payload/LumaClock.app` into `LumaClock-<version>-unsigned.ipa`, writes a SHA-256 file, and verifies the archive contents.
-5. Uploads the IPA + checksum as the `LumaClock-unsigned-ipa` artifact. Pushes to `main` produce `LumaClock-<MARKETING_VERSION>-main.<run>-unsigned.ipa` (currently `1.2.0-main.<run>`).
+5. Uploads the IPA + checksum as the `LumaClock-unsigned-ipa` artifact. Pushes to `main` produce `LumaClock-<MARKETING_VERSION>-main.<run>-unsigned.ipa` (currently `1.3.0-main.<run>`).
 6. On a `v*` tag, creates or updates a GitHub Release and attaches the IPA and checksum.
 7. Best-effort launches the app in the Simulator and uploads six screenshots (main portrait, Lock Screen portrait, landscape dashboard, Lock Screen landscape, Dark Mode main, Dark Mode Lock Screen) as the `LumaClock-simulator-screenshot` artifact. This step runs last, with its own timeout, so it can never delay the IPA or a tagged release.
 
