@@ -134,14 +134,17 @@ final class ClockHandAnglesTests: XCTestCase {
         XCTAssertEqual(hourTip.x, 100, accuracy: 0.0001)
         XCTAssertEqual(hourTip.y, 0, accuracy: 0.0001)
 
-        // 6:30:15 - the hour hand points below-left (between 6 and 7) and the
-        // second hand points due left (9 o'clock).
+        // 6:30:15 - the hour hand points below-left (between 6 and 7), the minute
+        // hand points just past 6, and the second hand points due right (3 o'clock).
         let halfPast = ClockHandAngles(date: date(hour: 6, minute: 30, second: 15), timeZone: gmt)
         let halfHour = ClockDialGeometry.point(center: .zero, radius: 100, degrees: halfPast.hour)
         XCTAssertEqual(halfHour.x, -26.09, accuracy: 0.05)
         XCTAssertEqual(halfHour.y, 96.54, accuracy: 0.05)
+        let minute = ClockDialGeometry.point(center: .zero, radius: 100, degrees: halfPast.minute)
+        XCTAssertEqual(minute.x, -2.62, accuracy: 0.05)
+        XCTAssertEqual(minute.y, 99.97, accuracy: 0.05)
         let second = ClockDialGeometry.point(center: .zero, radius: 100, degrees: halfPast.second)
-        XCTAssertEqual(second.x, -100, accuracy: 0.0001)
+        XCTAssertEqual(second.x, 100, accuracy: 0.0001)
         XCTAssertEqual(second.y, 0, accuracy: 0.0001)
     }
 }

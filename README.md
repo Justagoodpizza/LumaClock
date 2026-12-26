@@ -112,7 +112,7 @@ Update `MARKETING_VERSION` in `project.yml` before tagging so the in-app version
 The `LumaClockTests` target covers:
 
 - 12-hour and 24-hour clock formatting, seconds, period, date, and hourly labels.
-- Analog clock accuracy: hour/minute/second sweep, 12-hour wrap-around, sub-second motion, time-zone handling, and the degree-to-screen dial geometry that places ticks, numerals, and hands (3:00 hour hand points right; 6:30:15 hour hand points below-left and second hand points left).
+- Analog clock accuracy: hour/minute/second sweep, 12-hour wrap-around, sub-second motion, time-zone handling, and the degree-to-screen dial geometry that places ticks, numerals, and hands (3:00 hour hand points right; at 6:30:15 the hour hand points below-left, the minute hand just past 6, and the second hand right).
 - Built app configuration: the Info.plist allows portrait plus both landscape orientations.
 - Theme catalog completeness, lookup, fallback, and dark mode: all six themes keep their id, name, tagline, swatch count, and accent colors while their backdrops get measurably darker, and darkening again is a no-op.
 - Open-Meteo response decoding, snapshot mapping, hourly slicing, null precipitation handling, and empty-forecast errors.
