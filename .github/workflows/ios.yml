@@ -205,6 +205,12 @@ jobs:
             fi
             sleep 12
             xcrun simctl io "$UDID" screenshot "build/screenshot/${name}.png"
+            if [[ "$name" == *Landscape* ]]; then
+              # simctl's headless screenshot keeps the simulator's portrait pixel grid even
+              # after the app rotates, so rotate landscape captures 90 degrees clockwise to
+              # make them upright 2622x1206 images.
+              sips -r 90 "build/screenshot/${name}.png" >/dev/null
+            fi
             ls -lh "build/screenshot/${name}.png"
           }
 

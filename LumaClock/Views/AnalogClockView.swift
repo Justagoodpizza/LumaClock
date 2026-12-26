@@ -100,12 +100,15 @@ struct AnalogClockView: View {
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
         let radius = min(size.width, size.height) / 2
 
+        // ClockHandAngles are in degrees; the drawing helpers below work in radians.
+        let degreesToRadians = Double.pi / 180
+
         drawHand(
             in: &context,
             center: center,
             length: radius * 0.48,
             tail: 0,
-            angle: angles.hour,
+            angle: angles.hour * degreesToRadians,
             color: theme.primaryText,
             width: radius * 0.052
         )
@@ -114,7 +117,7 @@ struct AnalogClockView: View {
             center: center,
             length: radius * 0.68,
             tail: 0,
-            angle: angles.minute,
+            angle: angles.minute * degreesToRadians,
             color: theme.primaryText,
             width: radius * 0.034
         )
@@ -123,7 +126,7 @@ struct AnalogClockView: View {
             center: center,
             length: radius * 0.77,
             tail: radius * 0.16,
-            angle: angles.second,
+            angle: angles.second * degreesToRadians,
             color: theme.accent,
             width: radius * 0.018
         )
