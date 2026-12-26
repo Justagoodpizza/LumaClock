@@ -432,6 +432,66 @@ final class LockScreenLayoutTests: XCTestCase {
         XCTAssertNotEqual(left, right)
         XCTAssertEqual(left, LockScreenLayout(clockSide: .left))
     }
+
+    func testDeveloperModeReplacesTierScalesWithSliderValues() {
+        let layout = LockScreenLayout(
+            rawClockSide: "left",
+            rawDigitalOrder: "aboveAnalog",
+            rawDigitalSize: "large",
+            rawAnalogSize: "small",
+            rawWeatherSize: "small",
+            developerMode: true,
+            developerDigitalScale: 1.5,
+            developerAnalogScale: 0.9,
+            developerWeatherScale: 2.0
+        )
+
+        XCTAssertEqual(layout.digitalTimeScale, 1.5)
+        XCTAssertEqual(layout.analogScale, 0.9)
+        XCTAssertEqual(layout.weatherFontScale, 2.0)
+        XCTAssertEqual(layout.weatherSpacingScale, 2.0)
+        XCTAssertTrue(layout.relaxesSizeCaps)
+        // Developer mode keeps the four-column grid even when the hidden tier is Compact.
+        XCTAssertTrue(layout.weatherShowsFourColumns)
+    }
+
+    func testDeveloperScalesAreClampedToRange() {
+        let layout = LockScreenLayout(
+            rawClockSide: "left",
+            rawDigitalOrder: "aboveAnalog",
+            rawDigitalSize: "medium",
+            rawAnalogSize: "medium",
+            rawWeatherSize: "medium",
+            developerMode: true,
+            developerDigitalScale: 9,
+            developerAnalogScale: 0.01,
+            developerWeatherScale: 1.2
+        )
+
+        XCTAssertEqual(layout.developerDigitalScale, LockScreenLayout.developerScaleRange.upperBound)
+        XCTAssertEqual(layout.developerAnalogScale, LockScreenLayout.developerScaleRange.lowerBound)
+        XCTAssertEqual(layout.developerWeatherScale, 1.2)
+    }
+
+    func testDeveloperModeOffKeepsTierScales() {
+        let layout = LockScreenLayout(
+            rawClockSide: "left",
+            rawDigitalOrder: "aboveAnalog",
+            rawDigitalSize: "large",
+            rawAnalogSize: "small",
+            rawWeatherSize: "small",
+            developerMode: false,
+            developerDigitalScale: 1.5,
+            developerAnalogScale: 1.5,
+            developerWeatherScale: 1.5
+        )
+
+        XCTAssertEqual(layout.digitalTimeScale, 1.22)
+        XCTAssertEqual(layout.analogScale, 0.78)
+        XCTAssertEqual(layout.weatherFontScale, 0.88)
+        XCTAssertFalse(layout.relaxesSizeCaps)
+        XCTAssertFalse(layout.weatherShowsFourColumns)
+    }
 }
 
 final class PlaceAndGeocodingTests: XCTestCase {

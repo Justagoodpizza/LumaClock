@@ -2,6 +2,9 @@ import SwiftUI
 
 /// Settings sheet for the lock-screen layout: size and position of the digital clock,
 /// the analog clock, and the weather panel. Saved automatically on every change.
+///
+/// With Developer options on, the three size pickers are replaced by one slider per
+/// element, each able to scale past the Small/Medium/Large limits.
 struct LockScreenSettingsSheet: View {
     let theme: ClockTheme
     @Binding var clockSideRaw: String
@@ -9,6 +12,10 @@ struct LockScreenSettingsSheet: View {
     @Binding var digitalSizeRaw: String
     @Binding var analogSizeRaw: String
     @Binding var weatherSizeRaw: String
+    @Binding var developerMode: Bool
+    @Binding var developerDigitalScale: Double
+    @Binding var developerAnalogScale: Double
+    @Binding var developerWeatherScale: Double
 
     @Environment(\.dismiss) private var dismiss
 
@@ -33,39 +40,51 @@ struct LockScreenSettingsSheet: View {
                     Text("Moves the digital and analog clocks to the left or right side of the layout.")
                 }
 
-                Section {
-                    Picker("Digital size", selection: $digitalSizeRaw) {
-                        Text("Small").tag("small")
-                        Text("Medium").tag("medium")
-                        Text("Large").tag("large")
+                if developerMode {
+                    Section {
+                        developerSlider(title: "Digital clock", scale: $developerDigitalScale)
+                        developerSlider(title: "Analog clock", scale: $developerAnalogScale)
+                        developerSlider(title: "Weather panel", scale: $developerWeatherScale)
+                    } header: {
+                        Text("Developer sizes")
+                    } footer: {
+                        Text("One slider per element. Each scales past the Small, Medium, and Large limits.")
                     }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("Digital clock")
-                }
+                } else {
+                    Section {
+                        Picker("Digital size", selection: $digitalSizeRaw) {
+                            Text("Small").tag("small")
+                            Text("Medium").tag("medium")
+                            Text("Large").tag("large")
+                        }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("Digital clock")
+                    }
 
-                Section {
-                    Picker("Analog size", selection: $analogSizeRaw) {
-                        Text("Small").tag("small")
-                        Text("Medium").tag("medium")
-                        Text("Large").tag("large")
+                    Section {
+                        Picker("Analog size", selection: $analogSizeRaw) {
+                            Text("Small").tag("small")
+                            Text("Medium").tag("medium")
+                            Text("Large").tag("large")
+                        }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("Analog clock")
                     }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("Analog clock")
-                }
 
-                Section {
-                    Picker("Weather size", selection: $weatherSizeRaw) {
-                        Text("Compact").tag("small")
-                        Text("Comfortable").tag("medium")
-                        Text("Large").tag("large")
+                    Section {
+                        Picker("Weather size", selection: $weatherSizeRaw) {
+                            Text("Compact").tag("small")
+                            Text("Comfortable").tag("medium")
+                            Text("Large").tag("large")
+                        }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("Weather panel")
+                    } footer: {
+                        Text("Compact hides the four-column detail grid and tightens spacing.")
                     }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("Weather panel")
-                } footer: {
-                    Text("Compact hides the four-column detail grid and tightens spacing.")
                 }
 
                 Section {
@@ -75,8 +94,18 @@ struct LockScreenSettingsSheet: View {
                         digitalSizeRaw = "medium"
                         analogSizeRaw = "medium"
                         weatherSizeRaw = "medium"
+                        developerMode = false
+                        developerDigitalScale = 1.0
+                        developerAnalogScale = 1.0
+                        developerWeatherScale = 1.0
                     }
                     .foregroundStyle(theme.accentSecondary)
+                }
+
+                Section {
+                    Toggle("Developer options", isOn: $developerMode)
+                } footer: {
+                    Text("Replaces the Small, Medium, and Large size pickers with one slider per element, able to scale past those limits.")
                 }
             }
             .tint(theme.accent)
@@ -89,5 +118,24 @@ struct LockScreenSettingsSheet: View {
                 }
             }
         }
+    }
+
+    // MARK: - Developer slider
+
+    @ViewBuilder
+    private func developerSlider(title: String, scale: Binding<Double>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(String(format: "%.2f×", scale.wrappedValue))
+                    .monospacedDigit()
+                    .foregroundStyle(theme.secondaryText)
+            }
+
+            // Range must match LockScreenLayout.developerScaleRange.
+            Slider(value: scale, in: 0.5...2.0, step: 0.01)
+        }
+        .padding(.vertical, 2)
     }
 }

@@ -13,6 +13,10 @@ struct ContentView: View {
     @AppStorage("luma.lockScreen.digitalSize") private var lockScreenDigitalSize = "medium"
     @AppStorage("luma.lockScreen.analogSize") private var lockScreenAnalogSize = "medium"
     @AppStorage("luma.lockScreen.weatherSize") private var lockScreenWeatherSize = "medium"
+    @AppStorage("luma.lockScreen.developerMode") private var lockScreenDeveloperMode = false
+    @AppStorage("luma.lockScreen.developerDigitalScale") private var lockScreenDeveloperDigitalScale = 1.0
+    @AppStorage("luma.lockScreen.developerAnalogScale") private var lockScreenDeveloperAnalogScale = 1.0
+    @AppStorage("luma.lockScreen.developerWeatherScale") private var lockScreenDeveloperWeatherScale = 1.0
 
     @State private var showCitySearch = false
     @State private var showLockScreenSettings = false
@@ -31,7 +35,11 @@ struct ContentView: View {
             rawDigitalOrder: lockScreenDigitalOrder,
             rawDigitalSize: lockScreenDigitalSize,
             rawAnalogSize: lockScreenAnalogSize,
-            rawWeatherSize: lockScreenWeatherSize
+            rawWeatherSize: lockScreenWeatherSize,
+            developerMode: lockScreenDeveloperMode,
+            developerDigitalScale: CGFloat(lockScreenDeveloperDigitalScale),
+            developerAnalogScale: CGFloat(lockScreenDeveloperAnalogScale),
+            developerWeatherScale: CGFloat(lockScreenDeveloperWeatherScale)
         )
     }
 
@@ -110,7 +118,11 @@ struct ContentView: View {
                 digitalOrderRaw: $lockScreenDigitalOrder,
                 digitalSizeRaw: $lockScreenDigitalSize,
                 analogSizeRaw: $lockScreenAnalogSize,
-                weatherSizeRaw: $lockScreenWeatherSize
+                weatherSizeRaw: $lockScreenWeatherSize,
+                developerMode: $lockScreenDeveloperMode,
+                developerDigitalScale: $lockScreenDeveloperDigitalScale,
+                developerAnalogScale: $lockScreenDeveloperAnalogScale,
+                developerWeatherScale: $lockScreenDeveloperWeatherScale
             )
         }
     }

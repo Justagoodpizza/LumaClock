@@ -110,11 +110,14 @@ struct LockScreenView: View {
         let verticalPadding: CGFloat = landscape ? 10 : 16
         let innerWidth = max(64, width - horizontalPadding * 2)
         let innerHeight = max(120, height - verticalPadding * 2)
-        let timeSize = min(max(innerWidth * (landscape ? 0.22 : 0.36) * layout.digitalTimeScale, 36), 70)
+        // Developer mode relaxes the hard pixel caps so the developer sliders can
+        // push the clocks past the Small/Medium/Large limits.
+        let timeCap: CGFloat = layout.relaxesSizeCaps ? 240 : 70
+        let timeSize = min(max(innerWidth * (landscape ? 0.22 : 0.36) * layout.digitalTimeScale, 36), timeCap)
         let spacing: CGFloat = landscape ? 8 : 20
         let estimatedDigitalHeight = 46 + timeSize * 1.2
         let analogBudget = innerHeight - estimatedDigitalHeight - spacing
-        let cap: CGFloat = landscape ? 190 : 210
+        let cap: CGFloat = layout.relaxesSizeCaps ? 600 : (landscape ? 190 : 210)
         let analogSide = max(64, min(innerWidth * layout.analogScale, analogBudget, cap))
 
         // A single timeline drives both clocks so the analog hands and digital
@@ -216,7 +219,7 @@ struct LockScreenView: View {
             placeButton(isWide: isWide)
 
             if let snapshot = weather.snapshot {
-                conditionsView(snapshot, isWide: isWide, innerWidth: innerWidth, fontScale: fontScale)
+                conditionsView(snapshot, isWide: isWide, innerWidth: innerWidth, layout: layout)
                 feelsAndRange(snapshot, isWide: isWide, fontScale: fontScale)
                 metricsGrid(snapshot, isWide: isWide, fontScale: fontScale)
 
@@ -274,11 +277,15 @@ struct LockScreenView: View {
         .accessibilityLabel("Change location. Current place: \(weather.placeName)")
     }
 
-    private func conditionsView(_ snapshot: WeatherSnapshot, isWide: Bool, innerWidth: CGFloat, fontScale: CGFloat) -> some View {
+    private func conditionsView(_ snapshot: WeatherSnapshot, isWide: Bool, innerWidth: CGFloat, layout: LockScreenLayout) -> some View {
+        let fontScale = layout.weatherFontScale
         let condition = WeatherCodeMapper.condition(for: snapshot.weatherCode, isDay: snapshot.isDay)
+        // Developer mode raises the temperature caps so the weather slider keeps working past the tier limits.
+        let wideTemperatureCap: CGFloat = layout.relaxesSizeCaps ? 220 : 92
+        let narrowTemperatureCap: CGFloat = layout.relaxesSizeCaps ? 180 : 72
         let temperatureSize: CGFloat = isWide
-            ? min(max(innerWidth * 0.19 * fontScale, 56), 92)
-            : min(max(innerWidth * 0.34 * fontScale, 44), 72)
+            ? min(max(innerWidth * 0.19 * fontScale, 56), wideTemperatureCap)
+            : min(max(innerWidth * 0.34 * fontScale, 44), narrowTemperatureCap)
         let iconBox: CGFloat = (isWide ? min(max(innerWidth * 0.21, 52), 76) : 56) * fontScale
         let conditionSize: CGFloat = (isWide ? 19 : 15) * fontScale
 
