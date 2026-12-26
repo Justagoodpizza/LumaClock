@@ -10,6 +10,7 @@
 		487FC8EE00033C866E2A5512 /* LumaClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C77DBB1960658200A388034 /* LumaClockApp.swift */; };
 		041E79802BDFAB33A2BBDE9E /* ClockTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59985D78E56DBCC64591277C /* ClockTheme.swift */; };
 		2342170677955F20A5DD2CB5 /* ClockFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EA84A2E8AFA74C01A64FEA /* ClockFormatter.swift */; };
+		3E9B7A1C6D2F48B0A5C7E9F1 /* ClockHandAngles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C41A9E2D3B84F60A1E5C9D2 /* ClockHandAngles.swift */; };
 		08EF40EF9818C856A405905A /* WeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD796EC320660EE38170853F /* WeatherModels.swift */; };
 		C0A8CCF59785E3B7209D679F /* Place.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA1B2319057E79E66FF3B47 /* Place.swift */; };
 		52FFA237DD9FA8694AB31E04 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01ABAC64866891EB5BCA5B97 /* WeatherService.swift */; };
@@ -22,6 +23,8 @@
 		34A67071093FE22DC824886D /* WeatherCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAE87F70675A008A854D853 /* WeatherCardView.swift */; };
 		A642A5504886AA9F9F4CC32C /* ThemeDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */; };
 		0A0D2B9AF42EC1B735AB9721 /* CitySearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */; };
+		D6F1A3C5E7B94D20A4C6E8F0 /* AnalogClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D82F6A1C9E47D3A8F0B2C6 /* AnalogClockView.swift */; };
+		F0A2C4E6B8D13F57A9C1E3D5 /* LockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E2B4D6F0A13C57B9D1E3F5 /* LockScreenView.swift */; };
 		791336CAF44E618483612C5F /* LumaClockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54984B2D561EEF2CDCD5D2A5 /* LumaClockTests.swift */; };
 		2FCBEAC18945A99AA6467360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55F82D740ECD30916F5589DF /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -40,6 +43,7 @@
 		0C77DBB1960658200A388034 /* LumaClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LumaClockApp.swift; sourceTree = "<group>"; };
 		59985D78E56DBCC64591277C /* ClockTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTheme.swift; sourceTree = "<group>"; };
 		83EA84A2E8AFA74C01A64FEA /* ClockFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFormatter.swift; sourceTree = "<group>"; };
+		7C41A9E2D3B84F60A1E5C9D2 /* ClockHandAngles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockHandAngles.swift; sourceTree = "<group>"; };
 		BD796EC320660EE38170853F /* WeatherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModels.swift; sourceTree = "<group>"; };
 		BEA1B2319057E79E66FF3B47 /* Place.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Place.swift; sourceTree = "<group>"; };
 		01ABAC64866891EB5BCA5B97 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
@@ -52,6 +56,8 @@
 		AAAE87F70675A008A854D853 /* WeatherCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCardView.swift; sourceTree = "<group>"; };
 		B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeDock.swift; sourceTree = "<group>"; };
 		515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySearchView.swift; sourceTree = "<group>"; };
+		B4D82F6A1C9E47D3A8F0B2C6 /* AnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalogClockView.swift; sourceTree = "<group>"; };
+		C8E2B4D6F0A13C57B9D1E3F5 /* LockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenView.swift; sourceTree = "<group>"; };
 		54984B2D561EEF2CDCD5D2A5 /* LumaClockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LumaClockTests.swift; sourceTree = "<group>"; };
 		55F82D740ECD30916F5589DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		857291A1EEE544F170DAB349 /* LumaClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -114,6 +120,7 @@
 			children = (
 				59985D78E56DBCC64591277C /* ClockTheme.swift */,
 				83EA84A2E8AFA74C01A64FEA /* ClockFormatter.swift */,
+				7C41A9E2D3B84F60A1E5C9D2 /* ClockHandAngles.swift */,
 				BD796EC320660EE38170853F /* WeatherModels.swift */,
 				BEA1B2319057E79E66FF3B47 /* Place.swift */,
 			);
@@ -144,6 +151,8 @@
 				D9A17D2E02ACCFC739F8DF77 /* ContentView.swift */,
 				1AF5D6E5E2399EC29E9A1EC6 /* AnimatedThemeBackground.swift */,
 				51ACDED6260FBF443708EBCD /* ClockSection.swift */,
+				B4D82F6A1C9E47D3A8F0B2C6 /* AnalogClockView.swift */,
+				C8E2B4D6F0A13C57B9D1E3F5 /* LockScreenView.swift */,
 				AAAE87F70675A008A854D853 /* WeatherCardView.swift */,
 				B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */,
 				515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */,
@@ -281,6 +290,7 @@
 				487FC8EE00033C866E2A5512 /* LumaClockApp.swift in Sources */,
 				041E79802BDFAB33A2BBDE9E /* ClockTheme.swift in Sources */,
 				2342170677955F20A5DD2CB5 /* ClockFormatter.swift in Sources */,
+				3E9B7A1C6D2F48B0A5C7E9F1 /* ClockHandAngles.swift in Sources */,
 				08EF40EF9818C856A405905A /* WeatherModels.swift in Sources */,
 				C0A8CCF59785E3B7209D679F /* Place.swift in Sources */,
 				52FFA237DD9FA8694AB31E04 /* WeatherService.swift in Sources */,
@@ -290,6 +300,8 @@
 				FEF8A08DDEBFDB0DC25E8560 /* ContentView.swift in Sources */,
 				A921406A2264DCBDDD810E1C /* AnimatedThemeBackground.swift in Sources */,
 				F9DC1AD871E24F41F8315005 /* ClockSection.swift in Sources */,
+				D6F1A3C5E7B94D20A4C6E8F0 /* AnalogClockView.swift in Sources */,
+				F0A2C4E6B8D13F57A9C1E3D5 /* LockScreenView.swift in Sources */,
 				34A67071093FE22DC824886D /* WeatherCardView.swift in Sources */,
 				A642A5504886AA9F9F4CC32C /* ThemeDock.swift in Sources */,
 				0A0D2B9AF42EC1B735AB9721 /* CitySearchView.swift in Sources */,
@@ -456,9 +468,9 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = NO;
@@ -482,9 +494,9 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = NO;
@@ -501,7 +513,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -517,7 +529,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

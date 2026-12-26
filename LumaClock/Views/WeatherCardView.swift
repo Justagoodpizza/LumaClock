@@ -8,6 +8,8 @@ struct WeatherCardView: View {
     let uses24Hour: Bool
     let onSearch: () -> Void
     let onRetry: () -> Void
+    /// Tighter spacing and type for the landscape dashboard, where the card lives in a column.
+    var compact: Bool = false
 
     private let columns = [
         GridItem(.flexible(), spacing: 8),
@@ -15,7 +17,7 @@ struct WeatherCardView: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: compact ? 12 : 18) {
             header
 
             if let snapshot = weather.snapshot {
@@ -29,7 +31,7 @@ struct WeatherCardView: View {
                 emptyView
             }
         }
-        .padding(20)
+        .padding(compact ? 16 : 20)
         .background {
             RoundedRectangle(cornerRadius: 30, style: .continuous)
                 .fill(.ultraThinMaterial)
@@ -57,13 +59,13 @@ struct WeatherCardView: View {
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text(weather.placeName)
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .font(.system(size: compact ? 15 : 16, weight: .bold, design: .rounded))
                             .foregroundStyle(theme.primaryText)
                             .lineLimit(1)
 
                         if !weather.placeSubtitle.isEmpty {
                             Text(weather.placeSubtitle)
-                                .font(.system(size: 12, weight: .medium, design: .rounded))
+                                .font(.system(size: compact ? 11 : 12, weight: .medium, design: .rounded))
                                 .foregroundStyle(theme.secondaryText)
                                 .lineLimit(1)
                         }
@@ -105,24 +107,24 @@ struct WeatherCardView: View {
     private func forecastContent(_ snapshot: WeatherSnapshot) -> some View {
         let condition = WeatherCodeMapper.condition(for: snapshot.weatherCode, isDay: snapshot.isDay)
 
-        return VStack(alignment: .leading, spacing: 18) {
+        return VStack(alignment: .leading, spacing: compact ? 12 : 18) {
             HStack(alignment: .center, spacing: 8) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(WeatherUnits.temperature(snapshot.temperatureC, usesFahrenheit: usesFahrenheit))
-                        .font(.system(size: 62, weight: .bold, design: .rounded))
+                        .font(.system(size: compact ? 44 : 62, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(theme.primaryText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
 
                     Text(condition.description)
-                        .font(.system(size: 17, weight: .semibold, design: .rounded))
+                        .font(.system(size: compact ? 15 : 17, weight: .semibold, design: .rounded))
                         .foregroundStyle(theme.primaryText.opacity(0.94))
 
                     Text(
                         "Feels like \(WeatherUnits.temperature(snapshot.apparentC, usesFahrenheit: usesFahrenheit))   H \(WeatherUnits.temperature(snapshot.highC, usesFahrenheit: usesFahrenheit))  ·  L \(WeatherUnits.temperature(snapshot.lowC, usesFahrenheit: usesFahrenheit))"
                     )
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: compact ? 12 : 13, weight: .medium, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(theme.secondaryText)
                     .lineLimit(2)
@@ -141,14 +143,14 @@ struct WeatherCardView: View {
                                 ],
                                 center: .center,
                                 startRadius: 4,
-                                endRadius: 60
+                                endRadius: compact ? 40 : 60
                             )
                         )
-                        .frame(width: 116, height: 116)
+                        .frame(width: compact ? 72 : 116, height: compact ? 72 : 116)
 
                     Image(systemName: condition.symbolName)
                         .symbolRenderingMode(.hierarchical)
-                        .font(.system(size: 58, weight: .medium))
+                        .font(.system(size: compact ? 38 : 58, weight: .medium))
                         .foregroundStyle(
                             LinearGradient(
                                 colors: [theme.accent, theme.accentSecondary],
@@ -156,9 +158,9 @@ struct WeatherCardView: View {
                                 endPoint: .bottomTrailing
                             )
                         )
-                        .shadow(color: theme.accent.opacity(0.35), radius: 14, x: 0, y: 8)
+                        .shadow(color: theme.accent.opacity(0.35), radius: compact ? 10 : 14, x: 0, y: 8)
                 }
-                .frame(width: 104, height: 104)
+                .frame(width: compact ? 64 : 104, height: compact ? 64 : 104)
                 .accessibilityHidden(true)
             }
 
@@ -167,30 +169,34 @@ struct WeatherCardView: View {
                     icon: "drop.fill",
                     title: "Humidity",
                     value: "\(snapshot.humidity)%",
-                    theme: theme
+                    theme: theme,
+                    compact: compact
                 )
                 MetricTile(
                     icon: "wind",
                     title: "Wind",
                     value: WeatherUnits.wind(snapshot.windKph, usesFahrenheit: usesFahrenheit),
-                    theme: theme
+                    theme: theme,
+                    compact: compact
                 )
                 MetricTile(
                     icon: "sunrise.fill",
                     title: "Sunrise",
                     value: ClockFormatter.clockTime(snapshot.sunrise, timeZone: snapshot.timeZone, use24Hour: uses24Hour),
-                    theme: theme
+                    theme: theme,
+                    compact: compact
                 )
                 MetricTile(
                     icon: "sunset.fill",
                     title: "Sunset",
                     value: ClockFormatter.clockTime(snapshot.sunset, timeZone: snapshot.timeZone, use24Hour: uses24Hour),
-                    theme: theme
+                    theme: theme,
+                    compact: compact
                 )
             }
 
             if !snapshot.hourly.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: compact ? 8 : 10) {
                     HStack {
                         Text("NEXT 24 HOURS")
                             .font(.system(size: 11, weight: .heavy, design: .rounded))
@@ -237,7 +243,7 @@ struct WeatherCardView: View {
                 .font(.system(size: 15, weight: .semibold, design: .rounded))
                 .foregroundStyle(theme.secondaryText)
         }
-        .frame(maxWidth: .infinity, minHeight: 220)
+        .frame(maxWidth: .infinity, minHeight: compact ? 150 : 220)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Loading weather")
     }
@@ -267,7 +273,7 @@ struct WeatherCardView: View {
             }
             .padding(.top, 2)
         }
-        .frame(maxWidth: .infinity, minHeight: 210)
+        .frame(maxWidth: .infinity, minHeight: compact ? 150 : 210)
         .padding(.horizontal, 6)
     }
 
@@ -325,23 +331,24 @@ private struct MetricTile: View {
     let title: String
     let value: String
     let theme: ClockTheme
+    var compact: Bool = false
 
     var body: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: compact ? 7 : 9) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .bold))
+                .font(.system(size: compact ? 11 : 13, weight: .bold))
                 .foregroundStyle(theme.accent)
-                .frame(width: 28, height: 28)
+                .frame(width: compact ? 24 : 28, height: compact ? 24 : 28)
                 .background(Circle().fill(theme.accent.opacity(0.15)))
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .font(.system(size: compact ? 10 : 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(theme.secondaryText)
                     .lineLimit(1)
 
                 Text(value)
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: compact ? 14 : 15, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(theme.primaryText)
                     .lineLimit(1)
@@ -350,15 +357,15 @@ private struct MetricTile: View {
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+        .padding(.horizontal, compact ? 8 : 10)
+        .padding(.vertical, compact ? 8 : 10)
+        .frame(maxWidth: .infinity, minHeight: compact ? 50 : 58, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: compact ? 14 : 16, style: .continuous)
                 .fill(Color.white.opacity(0.07))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: compact ? 14 : 16, style: .continuous)
                 .stroke(Color.white.opacity(0.09), lineWidth: 1)
         )
         .accessibilityElement(children: .combine)

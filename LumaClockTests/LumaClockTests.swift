@@ -38,6 +38,82 @@ final class ClockFormatterTests: XCTestCase {
     }
 }
 
+final class ClockHandAnglesTests: XCTestCase {
+    private let gmt = TimeZone(secondsFromGMT: 0)!
+
+    private func date(hour: Int, minute: Int, second: Int, nanosecond: Int = 0) -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = gmt
+        return calendar.date(
+            from: DateComponents(
+                year: 2026,
+                month: 12,
+                day: 25,
+                hour: hour,
+                minute: minute,
+                second: second,
+                nanosecond: nanosecond
+            )
+        )!
+    }
+
+    func testThreeOClock() {
+        let angles = ClockHandAngles(date: date(hour: 3, minute: 0, second: 0), timeZone: gmt)
+        XCTAssertEqual(angles.hour, 90, accuracy: 0.0001)
+        XCTAssertEqual(angles.minute, 0, accuracy: 0.0001)
+        XCTAssertEqual(angles.second, 0, accuracy: 0.0001)
+    }
+
+    func testHandsSweepWithSmallerUnits() {
+        // 6:30:15 means the hour hand is halfway past 6 and the minute hand is halfway past 30.
+        let angles = ClockHandAngles(date: date(hour: 6, minute: 30, second: 15), timeZone: gmt)
+        XCTAssertEqual(angles.hour, 195, accuracy: 0.0001)
+        XCTAssertEqual(angles.minute, 181.5, accuracy: 0.0001)
+        XCTAssertEqual(angles.second, 90, accuracy: 0.0001)
+    }
+
+    func testMidnightAndLateEveningWrapAroundTwelve() {
+        let midnight = ClockHandAngles(date: date(hour: 0, minute: 0, second: 0), timeZone: gmt)
+        XCTAssertEqual(midnight.hour, 0, accuracy: 0.0001)
+        XCTAssertEqual(midnight.minute, 0, accuracy: 0.0001)
+        XCTAssertEqual(midnight.second, 0, accuracy: 0.0001)
+
+        let evening = ClockHandAngles(date: date(hour: 23, minute: 59, second: 59), timeZone: gmt)
+        XCTAssertEqual(evening.hour, 359.9917, accuracy: 0.001)
+        XCTAssertEqual(evening.minute, 359.9, accuracy: 0.001)
+        XCTAssertEqual(evening.second, 354, accuracy: 0.001)
+    }
+
+    func testUsesRequestedTimeZone() {
+        // 14:05:09 UTC is 09:05:09 in New York (EST, UTC-5) in December.
+        let instant = date(hour: 14, minute: 5, second: 9)
+        let newYork = TimeZone(identifier: "America/New_York")!
+        let angles = ClockHandAngles(date: instant, timeZone: newYork)
+        let minutes = 5 + 9.0 / 60.0
+
+        XCTAssertEqual(angles.hour, (9 + minutes / 60) * 30, accuracy: 0.0001)
+        XCTAssertEqual(angles.minute, minutes * 6, accuracy: 0.0001)
+        XCTAssertEqual(angles.second, 54, accuracy: 0.0001)
+    }
+
+    func testSubsecondSweep() {
+        let angles = ClockHandAngles(date: date(hour: 10, minute: 0, second: 0, nanosecond: 500_000_000), timeZone: gmt)
+        XCTAssertEqual(angles.second, 3, accuracy: 0.0001)
+        XCTAssertEqual(angles.minute, 0.05, accuracy: 0.0001)
+        XCTAssertEqual(angles.hour, 300.00417, accuracy: 0.001)
+    }
+}
+
+final class AppConfigurationTests: XCTestCase {
+    func testInfoPlistAllowsPortraitAndLandscape() throws {
+        let info = Bundle.main.infoDictionary ?? [:]
+        let orientations = try XCTUnwrap(info["UISupportedInterfaceOrientations"] as? [String])
+        XCTAssertTrue(orientations.contains("UIInterfaceOrientationPortrait"))
+        XCTAssertTrue(orientations.contains("UIInterfaceOrientationLandscapeLeft"))
+        XCTAssertTrue(orientations.contains("UIInterfaceOrientationLandscapeRight"))
+    }
+}
+
 final class ClockThemeTests: XCTestCase {
     func testThemeCatalogIsCompleteAndUnique() {
         XCTAssertEqual(ClockTheme.all.count, 6)

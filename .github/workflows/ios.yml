@@ -95,7 +95,7 @@ jobs:
             VERSION="${GITHUB_REF_NAME#v}"
           else
             BASE_VERSION=$(sed -n 's/^[[:space:]]*MARKETING_VERSION: "\([^"]*\)".*/\1/p' project.yml | head -n 1)
-            VERSION="${BASE_VERSION:-1.0.1}-main.${GITHUB_RUN_NUMBER}"
+            VERSION="${BASE_VERSION:-1.1.0}-main.${GITHUB_RUN_NUMBER}"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
@@ -134,7 +134,12 @@ jobs:
           IPA="build/LumaClock-${VERSION}-unsigned.ipa"
           CHECKSUM="${IPA}.sha256"
           NOTES=$(cat <<EOF
-          **LumaClock ${VERSION}** — an unsigned iPhone build (iOS 17+) with live time, local weather, and six animated color themes.
+          **LumaClock ${VERSION}** — an unsigned iPhone build (iOS 17+) with live time, local weather, six animated color themes, a landscape dashboard, and a lock-screen mode.
+
+          ### Highlights
+          - **Landscape mode** — turn your iPhone sideways for a side-by-side dashboard with the live clock on the left, the scrollable weather card on the right, and a slim theme dock along the bottom.
+          - **Lock Screen** — tap **Lock Screen** in the top bar for a full-screen, lock-screen-style layout: digital time above a real ticking analog clock on the left, live weather on the right. Tap **Unlock** to return.
+          - 12/24-hour time, °F/°C, city search, saved place, and all six color moods keep working in every mode.
 
           ### Download
           - \`LumaClock-${VERSION}-unsigned.ipa\`
@@ -186,16 +191,33 @@ jobs:
           # Best-effort location for any future run that clears the saved city.
           xcrun simctl privacy "$UDID" grant location com.justagoodpizza.lumaclock || true
           xcrun simctl location "$UDID" set 40.7128,-74.0060 || true
-          xcrun simctl launch "$UDID" com.justagoodpizza.lumaclock
-          sleep 12
-          xcrun simctl io "$UDID" screenshot build/screenshot/LumaClock.png
-          ls -lh build/screenshot/LumaClock.png
 
-      - name: Upload simulator screenshot
+          # Launch (optionally with a "-luma.demoScreen" launch argument) and capture the screen.
+          capture() {
+            local name="$1"
+            shift
+            xcrun simctl terminate "$UDID" com.justagoodpizza.lumaclock >/dev/null 2>&1 || true
+            sleep 1
+            if [ "$#" -gt 0 ]; then
+              xcrun simctl launch "$UDID" com.justagoodpizza.lumaclock "$@"
+            else
+              xcrun simctl launch "$UDID" com.justagoodpizza.lumaclock
+            fi
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "build/screenshot/${name}.png"
+            ls -lh "build/screenshot/${name}.png"
+          }
+
+          capture "LumaClock"
+          capture "LumaClock-LockScreen" -luma.demoScreen lock
+          capture "LumaClock-Landscape" -luma.demoScreen landscape
+          capture "LumaClock-LockScreen-Landscape" -luma.demoScreen lockLandscape
+
+      - name: Upload simulator screenshots
         if: steps.screenshot.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: LumaClock-simulator-screenshot
-          path: build/screenshot/LumaClock.png
+          path: build/screenshot/*.png
           if-no-files-found: ignore
           retention-days: 30

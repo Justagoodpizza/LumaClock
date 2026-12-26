@@ -3,13 +3,15 @@
 [![iOS Build](https://github.com/Justagoodpizza/LumaClock/actions/workflows/ios.yml/badge.svg?branch=main)](https://github.com/Justagoodpizza/LumaClock/actions/workflows/ios.yml)
 [![Latest release](https://img.shields.io/github/v/release/Justagoodpizza/LumaClock?include_prereleases&label=latest%20release)](https://github.com/Justagoodpizza/LumaClock/releases/latest)
 
-A native SwiftUI clock for iPhone with live local weather and six animated color themes.
+A native SwiftUI clock for iPhone with live local weather, six animated color themes, a landscape dashboard, and a lock-screen mode.
 
 > **Grab the app:** download the latest unsigned `.ipa` from [GitHub Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest), then re-sign it for your iPhone with a free or paid Apple ID (see [Install on your iPhone](#install-on-your-iphone)).
 
 ## What it does
 
 - **Live clock** — big rounded digits, date, seconds, and AM/PM, driven by SwiftUI's `TimelineView` with no hand-managed timers.
+- **Landscape mode** — rotate your iPhone sideways and the app rearranges into a side-by-side dashboard: clock and controls on the left, a scrollable weather card on the right, and a slim single-row theme dock along the bottom.
+- **Lock Screen mode** — tap **Lock Screen** in the top bar for a full-screen, lock-screen-style layout: the live digital clock above a real analog clock with sweeping hour and minute hands and a ticking second hand on the left, and live weather on the right. Tap **Unlock** to return. It works in portrait and landscape and keeps the screen awake while shown.
 - **Real weather** — current temperature, "feels like", daily high/low, humidity, wind, sunrise/sunset, and a scrollable next-24-hours strip. It uses [Open-Meteo](https://open-meteo.com/), which needs no API key or account.
 - **Local or anywhere** — uses your iPhone's location when you allow it. If you decline, or want to check another place, search for any city or town.
 - **Six color moods** — Aurora, Sunset, Midnight, Tidal, Blossom, and Ember. Each theme changes the animated background orbs, glass cards, icons, text, and the selected-state accents.
@@ -22,7 +24,7 @@ A native SwiftUI clock for iPhone with live local weather and six animated color
   <img src="docs/screenshot.png" width="330" alt="LumaClock showing a live clock, live weather for New York, and the Aurora theme dock on an iPhone 17 simulator">
 </p>
 
-The screenshot above was captured automatically by CI from the iOS Simulator running the Debug build. The workflow seeds a saved New York place before launch so the weather card renders the same way on every run. Each workflow run also attaches its fresh simulator screenshot as the `LumaClock-simulator-screenshot` artifact.
+The screenshot above was captured automatically by CI from the iOS Simulator running the Debug build. The workflow seeds a saved New York place before launch so the weather card renders the same way on every run. It then captures the Lock Screen mode and the landscape dashboard (both main and Lock Screen) the same way, and attaches all four fresh simulator screenshots as the `LumaClock-simulator-screenshot` artifact.
 
 | Theme | Palette |
 | --- | --- |
@@ -58,9 +60,10 @@ Select the **LumaClock** scheme, pick your iPhone under Run destinations, choose
 
 ## How it is built
 
-- **SwiftUI**, iOS 17.0+, iPhone portrait only. No third-party packages.
+- **SwiftUI**, iOS 17.0+, iPhone only, portrait and landscape. No third-party packages.
 - **Pattern:** a small value-type model layer (`Models/`), services for networking and Core Location (`Services/`), one `@MainActor` observable store (`ViewModels/WeatherStore.swift`), and focused SwiftUI views (`Views/`).
-- **Time** is formatted with fixed-locale `DateFormatter` instances so 12/24-hour mode is consistent, and hourly labels use the forecast's own time zone.
+- **Time** is formatted with fixed-locale `DateFormatter` instances so 12/24-hour mode is consistent, and hourly labels use the forecast's own time zone. The analog clock's hand angles are computed by a small testable value type (`ClockHandAngles`) and drawn with SwiftUI `Canvas` and `TimelineView`.
+- **Layout** adapts to the available size with `GeometryReader`: portrait scrolls vertically, landscape splits into two columns, and Lock Screen mode is a separate two-panel presentation (clock and analog dial left, weather right) in either orientation.
 - **Weather** comes from Open-Meteo's `/v1/forecast` endpoint in Celsius and km/h; the app converts units on display. The hourly list starts at the current hour and tolerates missing precipitation values.
 - **Place search** uses Open-Meteo's geocoding API. A selected city is saved as JSON in `UserDefaults`; choosing "Use my current location" clears it.
 - **No secrets** — there are no API keys, tokens, or accounts in the app or the workflow.
@@ -69,10 +72,10 @@ Select the **LumaClock** scheme, pick your iPhone under Run destinations, choose
 LumaClock/
 ├── LumaClock/
 │   ├── App/            LumaClockApp.swift
-│   ├── Models/         ClockTheme, ClockFormatter, WeatherModels, Place
+│   ├── Models/         ClockTheme, ClockFormatter, ClockHandAngles, WeatherModels, Place
 │   ├── Services/       WeatherService, GeocodingService, LocationProvider
 │   ├── ViewModels/     WeatherStore
-│   ├── Views/          ContentView, ClockSection, WeatherCardView, ThemeDock, CitySearchView, AnimatedThemeBackground
+│   ├── Views/          ContentView, ClockSection, AnalogClockView, LockScreenView, WeatherCardView, ThemeDock, CitySearchView, AnimatedThemeBackground
 │   └── Resources/      Assets.xcassets (app icon, accent color)
 ├── LumaClockTests/     Unit tests for formatters, themes, decoding, mapping, storage
 ├── LumaClock.xcodeproj Committed generated project
@@ -89,15 +92,15 @@ The **iOS Build** workflow runs on every push to `main`, every pull request, and
 2. Picks the newest available iPhone Simulator runtime and runs the XCTest suite.
 3. Builds the Release app for `iphoneos` with code signing disabled.
 4. Packages `Payload/LumaClock.app` into `LumaClock-<version>-unsigned.ipa`, writes a SHA-256 file, and verifies the archive contents.
-5. Uploads the IPA + checksum as the `LumaClock-unsigned-ipa` artifact. Pushes to `main` produce `LumaClock-<MARKETING_VERSION>-main.<run>-unsigned.ipa` (currently `1.0.1-main.<run>`).
+5. Uploads the IPA + checksum as the `LumaClock-unsigned-ipa` artifact. Pushes to `main` produce `LumaClock-<MARKETING_VERSION>-main.<run>-unsigned.ipa` (currently `1.1.0-main.<run>`).
 6. On a `v*` tag, creates or updates a GitHub Release and attaches the IPA and checksum.
-7. Best-effort launches the app in the Simulator and uploads a screenshot artifact (last, with its own timeout, so it can never delay the IPA or a tagged release).
+7. Best-effort launches the app in the Simulator and uploads four screenshots (main portrait, Lock Screen portrait, landscape dashboard, Lock Screen landscape) as the `LumaClock-simulator-screenshot` artifact. This step runs last, with its own timeout, so it can never delay the IPA or a tagged release.
 
 ### Publishing a new release
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 Update `MARKETING_VERSION` in `project.yml` before tagging so the in-app version matches the release. (The packaged IPA always uses the tag as its filename.)
@@ -107,6 +110,8 @@ Update `MARKETING_VERSION` in `project.yml` before tagging so the in-app version
 The `LumaClockTests` target covers:
 
 - 12-hour and 24-hour clock formatting, seconds, period, date, and hourly labels.
+- Analog clock hand angles: hour/minute/second sweep, 12-hour wrap-around, sub-second motion, and time-zone handling.
+- Built app configuration: the Info.plist allows portrait plus both landscape orientations.
 - Theme catalog completeness, lookup, and fallback.
 - Open-Meteo response decoding, snapshot mapping, hourly slicing, null precipitation handling, and empty-forecast errors.
 - WMO weather-code descriptions and SF Symbol mapping, plus °F/°C and mph/km/h conversions.
