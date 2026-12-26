@@ -44,7 +44,7 @@ struct LockScreenView: View {
         let verticalSpacing: CGFloat = landscape ? 6 : 10
 
         // Cap the content width so the lock screen stays readable on tablets.
-        let contentWidth = min(max(220, availableWidth - horizontalPadding * 2), landscape ? 1240 : 760)
+        let contentWidth: CGFloat = min(max(220, availableWidth - horizontalPadding * 2), landscape ? 1240 : 760)
         let contentHeight = max(160, availableHeight - headerHeight - verticalSpacing - 8)
         let clockWidth = (contentWidth - columnSpacing) * (landscape ? 0.46 : 0.47)
         let weatherWidth = contentWidth - columnSpacing - clockWidth
@@ -114,7 +114,7 @@ struct LockScreenView: View {
         let spacing: CGFloat = landscape ? 8 : 20
         let estimatedDigitalHeight = 46 + timeSize * 1.2
         let analogBudget = innerHeight - estimatedDigitalHeight - spacing
-        let cap = landscape ? 190 : 210
+        let cap: CGFloat = landscape ? 190 : 210
         let analogSide = max(64, min(innerWidth * layout.analogScale, analogBudget, cap))
 
         // A single timeline drives both clocks so the analog hands and digital
@@ -209,7 +209,7 @@ struct LockScreenView: View {
         let verticalPadding: CGFloat = landscape ? 12 : 16
         let innerWidth = max(80, width - horizontalPadding * 2)
         let isWide = innerWidth >= 260 && layout.weatherShowsFourColumns
-        let spacing = (isWide ? 10 : 14) * layout.weatherSpacingScale
+        let spacing: CGFloat = (isWide ? 10 : 14) * layout.weatherSpacingScale
         let fontScale = layout.weatherFontScale
 
         return VStack(alignment: .leading, spacing: spacing) {
