@@ -1,0 +1,557 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		487FC8EE00033C866E2A5512 /* LumaClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C77DBB1960658200A388034 /* LumaClockApp.swift */; };
+		041E79802BDFAB33A2BBDE9E /* ClockTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59985D78E56DBCC64591277C /* ClockTheme.swift */; };
+		2342170677955F20A5DD2CB5 /* ClockFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EA84A2E8AFA74C01A64FEA /* ClockFormatter.swift */; };
+		08EF40EF9818C856A405905A /* WeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD796EC320660EE38170853F /* WeatherModels.swift */; };
+		C0A8CCF59785E3B7209D679F /* Place.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA1B2319057E79E66FF3B47 /* Place.swift */; };
+		52FFA237DD9FA8694AB31E04 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01ABAC64866891EB5BCA5B97 /* WeatherService.swift */; };
+		8991C9D53A228EA06F0009BA /* GeocodingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F27AE381763A526F7EEAC6 /* GeocodingService.swift */; };
+		2DE99A5F7CA369DF489FF93A /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468B25FBEC600256614F4CDD /* LocationProvider.swift */; };
+		AEB36BF245E7A22D798685A8 /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF9650FDFF7BA9386A3B0B8 /* WeatherStore.swift */; };
+		FEF8A08DDEBFDB0DC25E8560 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A17D2E02ACCFC739F8DF77 /* ContentView.swift */; };
+		A921406A2264DCBDDD810E1C /* AnimatedThemeBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF5D6E5E2399EC29E9A1EC6 /* AnimatedThemeBackground.swift */; };
+		F9DC1AD871E24F41F8315005 /* ClockSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51ACDED6260FBF443708EBCD /* ClockSection.swift */; };
+		34A67071093FE22DC824886D /* WeatherCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAE87F70675A008A854D853 /* WeatherCardView.swift */; };
+		A642A5504886AA9F9F4CC32C /* ThemeDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */; };
+		0A0D2B9AF42EC1B735AB9721 /* CitySearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */; };
+		791336CAF44E618483612C5F /* LumaClockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54984B2D561EEF2CDCD5D2A5 /* LumaClockTests.swift */; };
+		2FCBEAC18945A99AA6467360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55F82D740ECD30916F5589DF /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D70F8CDC15657DFC87BE97F7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1928FECA60D549C8D3F529B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AC41BC4285F4016069372E6C;
+			remoteInfo = LumaClock;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0C77DBB1960658200A388034 /* LumaClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LumaClockApp.swift; sourceTree = "<group>"; };
+		59985D78E56DBCC64591277C /* ClockTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTheme.swift; sourceTree = "<group>"; };
+		83EA84A2E8AFA74C01A64FEA /* ClockFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFormatter.swift; sourceTree = "<group>"; };
+		BD796EC320660EE38170853F /* WeatherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModels.swift; sourceTree = "<group>"; };
+		BEA1B2319057E79E66FF3B47 /* Place.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Place.swift; sourceTree = "<group>"; };
+		01ABAC64866891EB5BCA5B97 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		C4F27AE381763A526F7EEAC6 /* GeocodingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeocodingService.swift; sourceTree = "<group>"; };
+		468B25FBEC600256614F4CDD /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
+		CDF9650FDFF7BA9386A3B0B8 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
+		D9A17D2E02ACCFC739F8DF77 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1AF5D6E5E2399EC29E9A1EC6 /* AnimatedThemeBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedThemeBackground.swift; sourceTree = "<group>"; };
+		51ACDED6260FBF443708EBCD /* ClockSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSection.swift; sourceTree = "<group>"; };
+		AAAE87F70675A008A854D853 /* WeatherCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCardView.swift; sourceTree = "<group>"; };
+		B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeDock.swift; sourceTree = "<group>"; };
+		515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySearchView.swift; sourceTree = "<group>"; };
+		54984B2D561EEF2CDCD5D2A5 /* LumaClockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LumaClockTests.swift; sourceTree = "<group>"; };
+		55F82D740ECD30916F5589DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		857291A1EEE544F170DAB349 /* LumaClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B79104760897DDC2D1BC8F1D /* LumaClockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LumaClockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6302E777F36C9AD5996C9BDF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FC697F323DAE21BF0E5F048E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8A5D91CC3A4FB26D8A79A75F = {
+			isa = PBXGroup;
+			children = (
+				CD2B5697B39F7C6FA2D50206 /* LumaClock */,
+				A14E0F66947A0DA6980A254D /* LumaClockTests */,
+				ADE5AAFC0C51728152E2CAD1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CD2B5697B39F7C6FA2D50206 /* LumaClock */ = {
+			isa = PBXGroup;
+			children = (
+				C9A42E77BB090B6B81AF5C8D /* App */,
+				4101DA0919DAEB3E59C12CF2 /* Models */,
+				24BCE81A2B44A435CF3A7233 /* Services */,
+				C2722DE340EA1DBF8D30A352 /* ViewModels */,
+				33A168BB0BE25BD1D0DCF32D /* Views */,
+				4E185F1278A3CF0FEE4C2C0C /* Resources */,
+			);
+			path = LumaClock;
+			sourceTree = "<group>";
+		};
+		C9A42E77BB090B6B81AF5C8D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0C77DBB1960658200A388034 /* LumaClockApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4101DA0919DAEB3E59C12CF2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				59985D78E56DBCC64591277C /* ClockTheme.swift */,
+				83EA84A2E8AFA74C01A64FEA /* ClockFormatter.swift */,
+				BD796EC320660EE38170853F /* WeatherModels.swift */,
+				BEA1B2319057E79E66FF3B47 /* Place.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		24BCE81A2B44A435CF3A7233 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				01ABAC64866891EB5BCA5B97 /* WeatherService.swift */,
+				C4F27AE381763A526F7EEAC6 /* GeocodingService.swift */,
+				468B25FBEC600256614F4CDD /* LocationProvider.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C2722DE340EA1DBF8D30A352 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				CDF9650FDFF7BA9386A3B0B8 /* WeatherStore.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		33A168BB0BE25BD1D0DCF32D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D9A17D2E02ACCFC739F8DF77 /* ContentView.swift */,
+				1AF5D6E5E2399EC29E9A1EC6 /* AnimatedThemeBackground.swift */,
+				51ACDED6260FBF443708EBCD /* ClockSection.swift */,
+				AAAE87F70675A008A854D853 /* WeatherCardView.swift */,
+				B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */,
+				515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4E185F1278A3CF0FEE4C2C0C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				55F82D740ECD30916F5589DF /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A14E0F66947A0DA6980A254D /* LumaClockTests */ = {
+			isa = PBXGroup;
+			children = (
+				54984B2D561EEF2CDCD5D2A5 /* LumaClockTests.swift */,
+			);
+			path = LumaClockTests;
+			sourceTree = "<group>";
+		};
+		ADE5AAFC0C51728152E2CAD1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				857291A1EEE544F170DAB349 /* LumaClock.app */,
+				B79104760897DDC2D1BC8F1D /* LumaClockTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AC41BC4285F4016069372E6C /* LumaClock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F96831DF4F1262097B429A8 /* Build configuration list for PBXNativeTarget "LumaClock" */;
+			buildPhases = (
+				29B46F01C431986116D64C28 /* Sources */,
+				6302E777F36C9AD5996C9BDF /* Frameworks */,
+				AC622B73D71339496F3C58C2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LumaClock;
+			productName = LumaClock;
+			productReference = 857291A1EEE544F170DAB349 /* LumaClock.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E8C99DF9562E4C46A0A46A29 /* LumaClockTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A61B87462CDB6590FA9243DA /* Build configuration list for PBXNativeTarget "LumaClockTests" */;
+			buildPhases = (
+				D19943AB7BA7412F84D86A3D /* Sources */,
+				FC697F323DAE21BF0E5F048E /* Frameworks */,
+				D6E9033FDC7C18AF8AC9BBA0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				51B5CC1D43744791E53F8B9D /* PBXTargetDependency */,
+			);
+			name = LumaClockTests;
+			productName = LumaClockTests;
+			productReference = B79104760897DDC2D1BC8F1D /* LumaClockTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1928FECA60D549C8D3F529B9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AC41BC4285F4016069372E6C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E8C99DF9562E4C46A0A46A29 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = AC41BC4285F4016069372E6C;
+					};
+				};
+			};
+			buildConfigurationList = C7F533A0F34AF8F3F2A91CEA /* Build configuration list for PBXProject "LumaClock" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8A5D91CC3A4FB26D8A79A75F;
+			productRefGroup = ADE5AAFC0C51728152E2CAD1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AC41BC4285F4016069372E6C /* LumaClock */,
+				E8C99DF9562E4C46A0A46A29 /* LumaClockTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC622B73D71339496F3C58C2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2FCBEAC18945A99AA6467360 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D6E9033FDC7C18AF8AC9BBA0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		29B46F01C431986116D64C28 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				487FC8EE00033C866E2A5512 /* LumaClockApp.swift in Sources */,
+				041E79802BDFAB33A2BBDE9E /* ClockTheme.swift in Sources */,
+				2342170677955F20A5DD2CB5 /* ClockFormatter.swift in Sources */,
+				08EF40EF9818C856A405905A /* WeatherModels.swift in Sources */,
+				C0A8CCF59785E3B7209D679F /* Place.swift in Sources */,
+				52FFA237DD9FA8694AB31E04 /* WeatherService.swift in Sources */,
+				8991C9D53A228EA06F0009BA /* GeocodingService.swift in Sources */,
+				2DE99A5F7CA369DF489FF93A /* LocationProvider.swift in Sources */,
+				AEB36BF245E7A22D798685A8 /* WeatherStore.swift in Sources */,
+				FEF8A08DDEBFDB0DC25E8560 /* ContentView.swift in Sources */,
+				A921406A2264DCBDDD810E1C /* AnimatedThemeBackground.swift in Sources */,
+				F9DC1AD871E24F41F8315005 /* ClockSection.swift in Sources */,
+				34A67071093FE22DC824886D /* WeatherCardView.swift in Sources */,
+				A642A5504886AA9F9F4CC32C /* ThemeDock.swift in Sources */,
+				0A0D2B9AF42EC1B735AB9721 /* CitySearchView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D19943AB7BA7412F84D86A3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				791336CAF44E618483612C5F /* LumaClockTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		51B5CC1D43744791E53F8B9D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AC41BC4285F4016069372E6C /* LumaClock */;
+			targetProxy = D70F8CDC15657DFC87BE97F7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0F807437F44967E512740707 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		DE872D20AF70B66A574CDFB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4E78A2D682304BAA05F705CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LumaClock;
+				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LumaClock uses your location to show local weather alongside the time.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		1D60D88B15AAE505E05224AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LumaClock;
+				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LumaClock uses your location to show local weather alongside the time.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		EC5D4C68BBFDD98CFCBBB1BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaClock.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LumaClock";
+			};
+			name = Debug;
+		};
+		993E6712847BB964DE0A5B6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaClock.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LumaClock";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C7F533A0F34AF8F3F2A91CEA /* Build configuration list for PBXProject "LumaClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F807437F44967E512740707 /* Debug */,
+				DE872D20AF70B66A574CDFB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5F96831DF4F1262097B429A8 /* Build configuration list for PBXNativeTarget "LumaClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E78A2D682304BAA05F705CC /* Debug */,
+				1D60D88B15AAE505E05224AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A61B87462CDB6590FA9243DA /* Build configuration list for PBXNativeTarget "LumaClockTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC5D4C68BBFDD98CFCBBB1BF /* Debug */,
+				993E6712847BB964DE0A5B6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1928FECA60D549C8D3F529B9 /* Project object */;
+}

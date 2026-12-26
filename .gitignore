@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult/
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# XcodeGen
+# (LumaClock.xcodeproj is committed for convenience; CI regenerates it from project.yml.)
+
+# Python helper caches
+__pycache__/
+*.pyc
+
+# Local environment
+.env

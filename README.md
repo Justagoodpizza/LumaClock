@@ -1,0 +1,129 @@
+# LumaClock
+
+[![iOS Build](https://github.com/Justagoodpizza/LumaClock/actions/workflows/ios.yml/badge.svg?branch=main)](https://github.com/Justagoodpizza/LumaClock/actions/workflows/ios.yml)
+[![Latest release](https://img.shields.io/github/v/release/Justagoodpizza/LumaClock?include_prereleases&label=latest%20release)](https://github.com/Justagoodpizza/LumaClock/releases/latest)
+
+A native SwiftUI clock for iPhone with live local weather and six animated color themes.
+
+> **Grab the app:** download the latest unsigned `.ipa` from [GitHub Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest), then re-sign it for your iPhone with a free or paid Apple ID (see [Install on your iPhone](#install-on-your-iphone)).
+
+## What it does
+
+- **Live clock** — big rounded digits, date, seconds, and AM/PM, driven by SwiftUI's `TimelineView` with no hand-managed timers.
+- **Real weather** — current temperature, "feels like", daily high/low, humidity, wind, sunrise/sunset, and a scrollable next-24-hours strip. It uses [Open-Meteo](https://open-meteo.com/), which needs no API key or account.
+- **Local or anywhere** — uses your iPhone's location when you allow it. If you decline, or want to check another place, search for any city or town.
+- **Six color moods** — Aurora, Sunset, Midnight, Tidal, Blossom, and Ember. Each theme changes the animated background orbs, glass cards, icons, text, and the selected-state accents.
+- **Quick preferences** — switch between 12/24-hour time and °F/°C from the slider button in the top-right. Your theme, place, and preferences persist between launches.
+- **Thoughtful details** — pull to refresh, cached weather refreshed when the app returns after ten minutes, friendly error states, VoiceOver labels, and an animated background that respects Reduce Motion.
+
+## Screenshots
+
+| Theme | What changes |
+| --- | --- |
+| Aurora | Deep teal night with mint and periwinkle light |
+| Sunset | Plum dusk with amber and rose glow |
+| Midnight | Near-black indigo with cool blue orbs |
+| Tidal | Ocean blue with cyan and azure light |
+| Blossom | Soft violet with pink and lilac glow |
+| Ember | Charcoal ember with orange and gold light |
+
+Screenshots from the iOS Simulator are captured by CI and attached to each workflow run as the `LumaClock-simulator-screenshot` artifact.
+
+## Install on your iPhone
+
+The `.ipa` published here is **unsigned**, because signing an app for a physical iPhone requires your own Apple ID and team. iOS will not install an unsigned IPA by itself.
+
+1. Download `LumaClock-<version>-unsigned.ipa` from [Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest).
+2. On a Mac or Windows PC, open the IPA with a sideloading tool such as [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/). You can also use Xcode on a Mac (see below).
+3. Sign it with your Apple ID. A free Apple ID works, but the app must be re-signed every seven days; a paid Apple Developer account signs for longer.
+4. On the iPhone, open **Settings → General → VPN & Device Management**, trust your developer certificate, then launch LumaClock.
+
+Each release includes a `.sha256` checksum next to the IPA.
+
+### Build and run with Xcode on a Mac
+
+Requirements: macOS with Xcode 16 or newer, iOS 17+.
+
+```bash
+git clone https://github.com/Justagoodpizza/LumaClock.git
+cd LumaClock
+open LumaClock.xcodeproj
+```
+
+Select the **LumaClock** scheme, pick your iPhone under Run destinations, choose your team under **Signing & Capabilities**, and press Run. If `LumaClock.xcodeproj` is ever missing or stale, regenerate it from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen && xcodegen generate`).
+
+## How it is built
+
+- **SwiftUI**, iOS 17.0+, iPhone portrait only. No third-party packages.
+- **Pattern:** a small value-type model layer (`Models/`), services for networking and Core Location (`Services/`), one `@MainActor` observable store (`ViewModels/WeatherStore.swift`), and focused SwiftUI views (`Views/`).
+- **Time** is formatted with fixed-locale `DateFormatter` instances so 12/24-hour mode is consistent, and hourly labels use the forecast's own time zone.
+- **Weather** comes from Open-Meteo's `/v1/forecast` endpoint in Celsius and km/h; the app converts units on display. The hourly list starts at the current hour and tolerates missing precipitation values.
+- **Place search** uses Open-Meteo's geocoding API. A selected city is saved as JSON in `UserDefaults`; choosing "Use my current location" clears it.
+- **No secrets** — there are no API keys, tokens, or accounts in the app or the workflow.
+
+```
+LumaClock/
+├── LumaClock/
+│   ├── App/            LumaClockApp.swift
+│   ├── Models/         ClockTheme, ClockFormatter, WeatherModels, Place
+│   ├── Services/       WeatherService, GeocodingService, LocationProvider
+│   ├── ViewModels/     WeatherStore
+│   ├── Views/          ContentView, ClockSection, WeatherCardView, ThemeDock, CitySearchView, AnimatedThemeBackground
+│   └── Resources/      Assets.xcassets (app icon, accent color)
+├── LumaClockTests/     Unit tests for formatters, themes, decoding, mapping, storage
+├── LumaClock.xcodeproj Committed generated project
+├── project.yml         XcodeGen source of truth
+├── scripts/            generate_app_icon.py
+└── .github/workflows/  ios.yml
+```
+
+## Continuous integration
+
+The **iOS Build** workflow runs on every push to `main`, every pull request, and every `v*` tag.
+
+1. Installs XcodeGen and regenerates `LumaClock.xcodeproj` from `project.yml`.
+2. Picks the newest available iPhone Simulator runtime and runs the XCTest suite.
+3. Builds the Release app for `iphoneos` with code signing disabled.
+4. Packages `Payload/LumaClock.app` into `LumaClock-<version>-unsigned.ipa`, writes a SHA-256 file, and verifies the archive contents.
+5. Uploads the IPA + checksum as the `LumaClock-unsigned-ipa` artifact. Pushes to `main` produce `LumaClock-1.0.0-main.<run>-unsigned.ipa`.
+6. Best-effort launches the app in the Simulator and uploads a screenshot artifact.
+7. On a `v*` tag, creates or updates a GitHub Release and attaches the IPA and checksum.
+
+### Publishing a new release
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+Update `MARKETING_VERSION` in `project.yml` before tagging so the in-app version matches the release. (The packaged IPA always uses the tag as its filename.)
+
+## Tests
+
+The `LumaClockTests` target covers:
+
+- 12-hour and 24-hour clock formatting, seconds, period, date, and hourly labels.
+- Theme catalog completeness, lookup, and fallback.
+- Open-Meteo response decoding, snapshot mapping, hourly slicing, null precipitation handling, and empty-forecast errors.
+- WMO weather-code descriptions and SF Symbol mapping, plus °F/°C and mph/km/h conversions.
+- City search response decoding and saved-place round trips.
+
+Run them from Xcode with **Product → Test**, or from the command line:
+
+```bash
+xcodebuild test \
+  -project LumaClock.xcodeproj \
+  -scheme LumaClock \
+  -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+
+## Privacy and data
+
+- Location is used only while the app is open, only to fetch weather for where you are. Coordinates go to Open-Meteo; the app has no analytics, ads, trackers, or backend of its own.
+- You can deny location access and search for a city instead.
+- Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0; non-commercial free tier). If you build a commercial product on this, review Open-Meteo's terms.
+- The app icon is generated locally by `scripts/generate_app_icon.py` using Pillow and NumPy; run it again after edits to regenerate `AppIcon.png` (1024×1024, no alpha, as iOS requires).
+
+## License
+
+[MIT](LICENSE) © 2026 Justagoodpizza

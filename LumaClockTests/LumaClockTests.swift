@@ -1,0 +1,237 @@
+import XCTest
+@testable import LumaClock
+
+final class ClockFormatterTests: XCTestCase {
+    private let gmt = TimeZone(secondsFromGMT: 0)!
+
+    private func fixedDate() -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = gmt
+        let components = DateComponents(year: 2026, month: 12, day: 25, hour: 14, minute: 5, second: 9)
+        return calendar.date(from: components)!
+    }
+
+    func test24HourFormatting() {
+        let date = fixedDate()
+        XCTAssertEqual(ClockFormatter.timeString(for: date, use24Hour: true, timeZone: gmt), "14:05")
+        XCTAssertEqual(ClockFormatter.secondsString(for: date, timeZone: gmt), "09")
+        XCTAssertEqual(ClockFormatter.clockTime(date, timeZone: gmt, use24Hour: true), "14:05")
+        XCTAssertEqual(ClockFormatter.hourLabel(for: date, timeZone: gmt, use24Hour: true), "14:05")
+    }
+
+    func test12HourFormatting() {
+        let date = fixedDate()
+        XCTAssertEqual(ClockFormatter.timeString(for: date, use24Hour: false, timeZone: gmt), "2:05")
+        XCTAssertEqual(ClockFormatter.periodString(for: date, timeZone: gmt), "PM")
+        XCTAssertEqual(ClockFormatter.clockTime(date, timeZone: gmt, use24Hour: false), "2:05 PM")
+        XCTAssertEqual(ClockFormatter.hourLabel(for: date, timeZone: gmt, use24Hour: false), "2pm")
+    }
+
+    func testDateString() {
+        let date = fixedDate()
+        let result = ClockFormatter.dateString(
+            for: date,
+            timeZone: gmt,
+            locale: Locale(identifier: "en_US_POSIX")
+        )
+        XCTAssertEqual(result, "Friday, December 25")
+    }
+}
+
+final class ClockThemeTests: XCTestCase {
+    func testThemeCatalogIsCompleteAndUnique() {
+        XCTAssertEqual(ClockTheme.all.count, 6)
+        XCTAssertEqual(Set(ClockTheme.all.map(\.id)).count, 6)
+        XCTAssertEqual(ClockTheme.all.map(\.name), ["Aurora", "Sunset", "Midnight", "Tidal", "Blossom", "Ember"])
+    }
+
+    func testThemeLookupAndFallback() {
+        XCTAssertEqual(ClockTheme.theme(for: "sunset").name, "Sunset")
+        XCTAssertEqual(ClockTheme.theme(for: "not-a-real-theme").id, ClockTheme.aurora.id)
+    }
+}
+
+final class WeatherDecodingTests: XCTestCase {
+    private let sampleJSON = """
+    {
+      "latitude": 40.71,
+      "longitude": -74.0,
+      "timezone": "America/New_York",
+      "current": {
+        "time": 1798211700,
+        "interval": 900,
+        "temperature_2m": 4.2,
+        "relative_humidity_2m": 71,
+        "apparent_temperature": 1.1,
+        "is_day": 1,
+        "precipitation": 0.0,
+        "weather_code": 2,
+        "wind_speed_10m": 14.5
+      },
+      "hourly": {
+        "time": [1798207200, 1798210800, 1798214400, 1798218000, 1798221600],
+        "temperature_2m": [3.0, 4.2, 5.4, 6.0, 5.1],
+        "weather_code": [1, 2, 3, 61, 61],
+        "precipitation_probability": [5, 10, null, 55, 70],
+        "is_day": [1, 1, 1, 0, 0]
+      },
+      "daily": {
+        "time": [1798176000, 1798262400],
+        "weather_code": [2, 61],
+        "temperature_2m_max": [7.0, 8.5],
+        "temperature_2m_min": [-1.0, 2.0],
+        "sunrise": [1798199880, 1798286340],
+        "sunset": [1798235760, 1798286220]
+      }
+    }
+    """
+
+    func testSnapshotMapping() throws {
+        let response = try JSONDecoder().decode(OpenMeteoResponse.self, from: Data(sampleJSON.utf8))
+        let now = Date(timeIntervalSince1970: 1798212000)
+        let snapshot = try response.makeSnapshot(now: now)
+
+        XCTAssertEqual(snapshot.temperatureC, 4.2, accuracy: 0.001)
+        XCTAssertEqual(snapshot.apparentC, 1.1, accuracy: 0.001)
+        XCTAssertEqual(snapshot.humidity, 71)
+        XCTAssertEqual(snapshot.windKph, 14.5, accuracy: 0.001)
+        XCTAssertEqual(snapshot.highC, 7.0, accuracy: 0.001)
+        XCTAssertEqual(snapshot.lowC, -1.0, accuracy: 0.001)
+        XCTAssertTrue(snapshot.isDay)
+        XCTAssertEqual(snapshot.weatherCode, 2)
+        XCTAssertEqual(snapshot.timeZone.identifier, "America/New_York")
+        XCTAssertEqual(snapshot.fetchedAt, now)
+        XCTAssertEqual(snapshot.sunrise, Date(timeIntervalSince1970: 1798199880))
+        XCTAssertEqual(snapshot.sunset, Date(timeIntervalSince1970: 1798235760))
+    }
+
+    func testHourlySliceStartsAtCurrentHourAndHandlesNullPrecipitation() throws {
+        let response = try JSONDecoder().decode(OpenMeteoResponse.self, from: Data(sampleJSON.utf8))
+        let snapshot = try response.makeSnapshot(now: Date(timeIntervalSince1970: 1798212000))
+
+        // The current hour is 1798210800, so the earlier 1798207200 entry is dropped.
+        XCTAssertEqual(snapshot.hourly.count, 4)
+        XCTAssertEqual(snapshot.hourly[0].time, Date(timeIntervalSince1970: 1798210800))
+        XCTAssertEqual(snapshot.hourly[0].temperatureC, 4.2, accuracy: 0.001)
+        XCTAssertEqual(snapshot.hourly.map(\.precipitationChance), [10, 0, 55, 70])
+        XCTAssertEqual(snapshot.hourly.map(\.isDay), [true, true, false, false])
+        XCTAssertEqual(snapshot.hourly[2].weatherCode, 61)
+    }
+
+    func testEmptyForecastThrows() {
+        let emptyJSON = """
+        {
+          "timezone": "UTC",
+          "current": {
+            "time": 1798211700, "temperature_2m": 4.2, "relative_humidity_2m": 71,
+            "apparent_temperature": 1.1, "is_day": 1, "precipitation": 0.0,
+            "weather_code": 2, "wind_speed_10m": 14.5
+          },
+          "hourly": { "time": [], "temperature_2m": [], "weather_code": [], "precipitation_probability": [], "is_day": [] },
+          "daily": { "time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": [], "sunrise": [], "sunset": [] }
+        }
+        """
+
+        let response = try? JSONDecoder().decode(OpenMeteoResponse.self, from: Data(emptyJSON.utf8))
+        XCTAssertNotNil(response)
+        XCTAssertThrowsError(try response?.makeSnapshot())
+    }
+}
+
+final class WeatherPresentationTests: XCTestCase {
+    func testWeatherCodeMapping() {
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 0, isDay: true).symbolName, "sun.max.fill")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 0, isDay: false).symbolName, "moon.stars.fill")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 2, isDay: true).description, "Partly cloudy")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 2, isDay: true).symbolName, "cloud.sun.fill")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 2, isDay: false).symbolName, "cloud.moon.fill")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 65, isDay: true).description, "Heavy rain")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: 95, isDay: true).symbolName, "cloud.bolt.rain.fill")
+        XCTAssertEqual(WeatherCodeMapper.condition(for: -1, isDay: true).description, "Unsettled weather")
+    }
+
+    func testUnitConversion() {
+        XCTAssertEqual(WeatherUnits.temperature(0, usesFahrenheit: true), "32°")
+        XCTAssertEqual(WeatherUnits.temperature(100, usesFahrenheit: true), "212°")
+        XCTAssertEqual(WeatherUnits.temperature(20, usesFahrenheit: false), "20°")
+        XCTAssertEqual(WeatherUnits.temperature(-40, usesFahrenheit: true), "-40°")
+
+        XCTAssertEqual(WeatherUnits.wind(100, usesFahrenheit: true), "62 mph")
+        XCTAssertEqual(WeatherUnits.wind(100, usesFahrenheit: false), "100 km/h")
+        XCTAssertEqual(WeatherUnits.wind(10, usesFahrenheit: false), "10 km/h")
+    }
+}
+
+final class PlaceAndGeocodingTests: XCTestCase {
+    func testPlaceStorageRoundTripAndClear() {
+        let suiteName = "LumaClockTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let place = Place(
+            id: 2643743,
+            name: "London",
+            admin1: "England",
+            country: "United Kingdom",
+            countryCode: "GB",
+            latitude: 51.50853,
+            longitude: -0.12574
+        )
+
+        XCTAssertNil(PlaceStorage.load(from: defaults))
+
+        PlaceStorage.save(place, to: defaults)
+        XCTAssertEqual(PlaceStorage.load(from: defaults), place)
+        XCTAssertEqual(place.subtitle, "England, United Kingdom")
+
+        PlaceStorage.clear(from: defaults)
+        XCTAssertNil(PlaceStorage.load(from: defaults))
+    }
+
+    func testSubtitleSkipsDuplicateRegionName() {
+        let place = Place(
+            id: 5128581,
+            name: "New York",
+            admin1: "New York",
+            country: "United States",
+            countryCode: "US",
+            latitude: 40.71427,
+            longitude: -74.00597
+        )
+
+        XCTAssertEqual(place.subtitle, "United States")
+    }
+
+    func testGeocodingResponseDecoding() throws {
+        let json = """
+        {
+          "results": [
+            {
+              "id": 2643743,
+              "name": "London",
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "country": "United Kingdom",
+              "admin1": "England",
+              "country_code": "GB"
+            }
+          ],
+          "generationtime_ms": 0.4
+        }
+        """
+
+        let decoded = try JSONDecoder().decode(GeocodingResponse.self, from: Data(json.utf8))
+        let places = decoded.results?.map { $0.makePlace() } ?? []
+
+        XCTAssertEqual(places.count, 1)
+        XCTAssertEqual(places.first?.id, 2643743)
+        XCTAssertEqual(places.first?.name, "London")
+        XCTAssertEqual(places.first?.subtitle, "England, United Kingdom")
+        XCTAssertEqual(places.first?.latitude ?? 0, 51.50853, accuracy: 0.00001)
+    }
+
+    func testGeocodingResponseHandlesMissingResults() throws {
+        let decoded = try JSONDecoder().decode(GeocodingResponse.self, from: Data("{}".utf8))
+        XCTAssertNil(decoded.results)
+    }
+}
