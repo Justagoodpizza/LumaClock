@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 extension Color {
     /// Creates a color from a 24-bit RGB hex value such as `0x6EF7C5`.
@@ -7,6 +8,24 @@ extension Color {
         let green = Double((hex >> 8) & 0xFF) / 255.0
         let blue = Double(hex & 0xFF) / 255.0
         self.init(.sRGB, red: red, green: green, blue: blue, opacity: alpha)
+    }
+
+    /// Multiplies the red, green, and blue components by `factor` while preserving alpha.
+    /// Used to build the deeper backdrops for dark mode without changing a theme's hue.
+    func darkened(by factor: Double) -> Color {
+        let resolved = UIColor(self)
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        guard resolved.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return self }
+        return Color(
+            .sRGB,
+            red: Double(red) * factor,
+            green: Double(green) * factor,
+            blue: Double(blue) * factor,
+            opacity: Double(alpha)
+        )
     }
 }
 
@@ -24,11 +43,35 @@ struct ClockTheme: Identifiable {
     let cardFill: Color
     let cardStroke: Color
     let swatch: [Color]
+    /// True for the darker rendering of a mood; keeps the same id, name, and accents.
+    let isDark: Bool
 
     static let all: [ClockTheme] = [.aurora, .sunset, .midnight, .tidal, .blossom, .ember]
 
-    static func theme(for id: String) -> ClockTheme {
-        all.first(where: { $0.id == id }) ?? .aurora
+    static func theme(for id: String, darkMode: Bool = false) -> ClockTheme {
+        let base = all.first(where: { $0.id == id }) ?? .aurora
+        return darkMode ? base.darkVariant : base
+    }
+
+    /// The same mood in dark mode: deeper backdrop, ink-dark surfaces, and the original
+    /// accent colors so each theme still reads as itself.
+    var darkVariant: ClockTheme {
+        guard !isDark else { return self }
+        return ClockTheme(
+            id: id,
+            name: name,
+            tagline: tagline,
+            background: background.map { $0.darkened(by: 0.48) },
+            orbs: orbs,
+            accent: accent,
+            accentSecondary: accentSecondary,
+            primaryText: .white,
+            secondaryText: Color.white.opacity(0.62),
+            cardFill: Color(hex: 0x05070D, alpha: 0.58),
+            cardStroke: Color.white.opacity(0.11),
+            swatch: swatch,
+            isDark: true
+        )
     }
 
     static let aurora = ClockTheme(
@@ -43,7 +86,8 @@ struct ClockTheme: Identifiable {
         secondaryText: Color.white.opacity(0.68),
         cardFill: Color.white.opacity(0.08),
         cardStroke: Color.white.opacity(0.16),
-        swatch: [Color(hex: 0x35F2B2), Color(hex: 0x6A6CFF)]
+        swatch: [Color(hex: 0x35F2B2), Color(hex: 0x6A6CFF)],
+        isDark: false
     )
 
     static let sunset = ClockTheme(
@@ -58,7 +102,8 @@ struct ClockTheme: Identifiable {
         secondaryText: Color.white.opacity(0.72),
         cardFill: Color.white.opacity(0.1),
         cardStroke: Color.white.opacity(0.18),
-        swatch: [Color(hex: 0xFFC36B), Color(hex: 0xD95B8A)]
+        swatch: [Color(hex: 0xFFC36B), Color(hex: 0xD95B8A)],
+        isDark: false
     )
 
     static let midnight = ClockTheme(
@@ -73,7 +118,8 @@ struct ClockTheme: Identifiable {
         secondaryText: Color.white.opacity(0.62),
         cardFill: Color.white.opacity(0.065),
         cardStroke: Color.white.opacity(0.14),
-        swatch: [Color(hex: 0xC7D2FF), Color(hex: 0x4F63FF)]
+        swatch: [Color(hex: 0xC7D2FF), Color(hex: 0x4F63FF)],
+        isDark: false
     )
 
     static let tidal = ClockTheme(
@@ -88,7 +134,8 @@ struct ClockTheme: Identifiable {
         secondaryText: Color.white.opacity(0.68),
         cardFill: Color.white.opacity(0.08),
         cardStroke: Color.white.opacity(0.16),
-        swatch: [Color(hex: 0x7DEBFF), Color(hex: 0x3B82F6)]
+        swatch: [Color(hex: 0x7DEBFF), Color(hex: 0x3B82F6)],
+        isDark: false
     )
 
     static let blossom = ClockTheme(
@@ -103,7 +150,8 @@ struct ClockTheme: Identifiable {
         secondaryText: Color.white.opacity(0.72),
         cardFill: Color.white.opacity(0.1),
         cardStroke: Color.white.opacity(0.18),
-        swatch: [Color(hex: 0xFFD0E4), Color(hex: 0xC084FC)]
+        swatch: [Color(hex: 0xFFD0E4), Color(hex: 0xC084FC)],
+        isDark: false
     )
 
     static let ember = ClockTheme(
@@ -118,6 +166,7 @@ struct ClockTheme: Identifiable {
         secondaryText: Color.white.opacity(0.68),
         cardFill: Color.white.opacity(0.08),
         cardStroke: Color.white.opacity(0.16),
-        swatch: [Color(hex: 0xFFCD75), Color(hex: 0xFF6B35)]
+        swatch: [Color(hex: 0xFFCD75), Color(hex: 0xFF6B35)],
+        isDark: false
     )
 }

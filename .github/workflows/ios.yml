@@ -95,7 +95,7 @@ jobs:
             VERSION="${GITHUB_REF_NAME#v}"
           else
             BASE_VERSION=$(sed -n 's/^[[:space:]]*MARKETING_VERSION: "\([^"]*\)".*/\1/p' project.yml | head -n 1)
-            VERSION="${BASE_VERSION:-1.1.0}-main.${GITHUB_RUN_NUMBER}"
+            VERSION="${BASE_VERSION:-1.2.0}-main.${GITHUB_RUN_NUMBER}"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
@@ -134,12 +134,13 @@ jobs:
           IPA="build/LumaClock-${VERSION}-unsigned.ipa"
           CHECKSUM="${IPA}.sha256"
           NOTES=$(cat <<EOF
-          **LumaClock ${VERSION}** — an unsigned iPhone build (iOS 17+) with live time, local weather, six animated color themes, a landscape dashboard, and a lock-screen mode.
+          **LumaClock ${VERSION}** — an unsigned iPhone build (iOS 17+) with live time, local weather, six animated color themes (now with Dark Mode), a landscape dashboard, and a frameless lock-screen mode.
 
           ### Highlights
-          - **Landscape mode** — turn your iPhone sideways for a side-by-side dashboard with the live clock on the left, the scrollable weather card on the right, and a slim theme dock along the bottom.
-          - **Lock Screen** — tap **Lock Screen** in the top bar for a full-screen, lock-screen-style layout: digital time above a real ticking analog clock on the left, live weather on the right. Tap **Unlock** to return.
-          - 12/24-hour time, °F/°C, city search, saved place, and all six color moods keep working in every mode.
+          - **Dark Mode** — a new toggle in the mood dock (and under Display settings) deepens all six moods (Aurora, Sunset, Midnight, Tidal, Blossom, Ember) with a darker backdrop, softer glows, and ink-dark cards while keeping each theme's accent colors.
+          - **Cleaner Lock Screen** — removed the frosted gray panels behind the digital clock, analog clock, and weather; everything now sits directly on the animated theme background.
+          - **Analog clock accuracy** — the hour, minute, and second hands share one degree-based dial geometry and tick from the same date as the digital readout, so the hands always match the time shown.
+          - Landscape mode, 12/24-hour time, °F/°C, city search, saved place, and all six color moods keep working in every mode.
 
           ### Download
           - \`LumaClock-${VERSION}-unsigned.ipa\`
@@ -167,7 +168,7 @@ jobs:
       - name: Capture simulator screenshot
         id: screenshot
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: |
           set -euo pipefail
           UDID="${{ steps.tests.outputs.sim_udid }}"
@@ -208,7 +209,7 @@ jobs:
             if [[ "$name" == *Landscape* ]]; then
               # simctl's headless screenshot keeps the simulator's portrait pixel grid even
               # after the app rotates, so rotate landscape captures 90 degrees clockwise to
-              # make them upright 2622x1206 images.
+              # make them upright landscape images.
               sips -r 90 "build/screenshot/${name}.png" >/dev/null
             fi
             ls -lh "build/screenshot/${name}.png"
@@ -218,6 +219,9 @@ jobs:
           capture "LumaClock-LockScreen" -luma.demoScreen lock
           capture "LumaClock-Landscape" -luma.demoScreen landscape
           capture "LumaClock-LockScreen-Landscape" -luma.demoScreen lockLandscape
+          # Dark-mode captures go last because the demo mode enables the saved Dark Mode setting.
+          capture "LumaClock-Dark" -luma.demoScreen dark
+          capture "LumaClock-LockScreen-Dark" -luma.demoScreen lockDark
 
       - name: Upload simulator screenshots
         if: steps.screenshot.outcome == 'success'

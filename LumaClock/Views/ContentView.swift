@@ -7,16 +7,18 @@ struct ContentView: View {
     @AppStorage("luma.themeID") private var themeID = ClockTheme.aurora.id
     @AppStorage("luma.uses24Hour") private var uses24Hour = false
     @AppStorage("luma.usesFahrenheit") private var usesFahrenheit = true
+    @AppStorage("luma.usesDarkMode") private var usesDarkMode = false
 
     @State private var showCitySearch = false
     @State private var isLockScreen = false
     @Environment(\.scenePhase) private var scenePhase
 
+    /// The active mood, resolved with the optional dark-mode treatment.
     private var theme: ClockTheme {
-        ClockTheme.theme(for: themeID)
+        ClockTheme.theme(for: themeID, darkMode: usesDarkMode)
     }
 
-    /// Screenshot aid, passed by CI as `-luma.demoScreen lock|landscape|lockLandscape`.
+    /// Screenshot aid, passed by CI as `-luma.demoScreen lock|landscape|lockLandscape|dark|lockDark`.
     private var demoScreen: String {
         UserDefaults.standard.string(forKey: "luma.demoScreen") ?? ""
     }
@@ -45,13 +47,13 @@ struct ContentView: View {
                 } else if landscape {
                     landscapeLayout
                         .safeAreaInset(edge: .bottom, spacing: 0) {
-                            ThemeDock(selectedID: $themeID, compact: true)
+                            ThemeDock(selectedID: $themeID, isDarkMode: $usesDarkMode, compact: true)
                         }
                         .transition(.opacity)
                 } else {
                     portraitLayout
                         .safeAreaInset(edge: .bottom, spacing: 0) {
-                            ThemeDock(selectedID: $themeID)
+                            ThemeDock(selectedID: $themeID, isDarkMode: $usesDarkMode)
                         }
                         .transition(.opacity)
                 }
@@ -59,6 +61,7 @@ struct ContentView: View {
             .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .animation(.easeInOut(duration: 0.55), value: themeID)
+        .animation(.easeInOut(duration: 0.45), value: usesDarkMode)
         .animation(.easeInOut(duration: 0.3), value: isLockScreen)
         .preferredColorScheme(.dark)
         .tint(theme.accent)
@@ -187,6 +190,10 @@ struct ContentView: View {
                     Label("Use Fahrenheit", systemImage: "thermometer.medium")
                 }
 
+                Toggle(isOn: $usesDarkMode) {
+                    Label("Dark Mode", systemImage: "moon.fill")
+                }
+
                 Divider()
 
                 Button {
@@ -232,6 +239,11 @@ struct ContentView: View {
         case "lockLandscape":
             isLockScreen = true
             Task { await DemoOrientation.rotateToLandscape() }
+        case "dark":
+            usesDarkMode = true
+        case "lockDark":
+            usesDarkMode = true
+            isLockScreen = true
         default:
             break
         }

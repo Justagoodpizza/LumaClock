@@ -107,69 +107,74 @@ struct LockScreenView: View {
         let analogBudget = innerHeight - estimatedDigitalHeight - spacing
         let analogSide = max(70, min(innerWidth, analogBudget, landscape ? 190 : 210))
 
-        return VStack(spacing: spacing) {
-            digitalClock(width: innerWidth, timeSize: timeSize, landscape: landscape)
+        // A single timeline drives both clocks so the analog hands and digital
+        // readout always show the exact same instant.
+        return TimelineView(.periodic(from: .now, by: 1.0)) { context in
+            VStack(spacing: spacing) {
+                digitalClock(
+                    date: context.date,
+                    width: innerWidth,
+                    timeSize: timeSize,
+                    landscape: landscape
+                )
 
-            AnalogClockView(theme: theme)
-                .frame(width: analogSide, height: analogSide)
+                AnalogClockView(theme: theme, date: context.date)
+                    .frame(width: analogSide, height: analogSide)
+            }
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, verticalPadding)
+            .frame(width: width, height: height)
         }
-        .padding(.horizontal, horizontalPadding)
-        .padding(.vertical, verticalPadding)
-        .frame(width: width, height: height)
-        .background(panelBackground)
     }
 
-    private func digitalClock(width: CGFloat, timeSize: CGFloat, landscape: Bool) -> some View {
-        TimelineView(.periodic(from: .now, by: 1.0)) { context in
-            let date = context.date
-            let dateText = ClockFormatter.dateString(for: date).uppercased()
-            let timeText = ClockFormatter.timeString(for: date, use24Hour: uses24Hour)
-            let secondsText = ClockFormatter.secondsString(for: date)
-            let period = ClockFormatter.periodString(for: date)
+    private func digitalClock(date: Date, width: CGFloat, timeSize: CGFloat, landscape: Bool) -> some View {
+        let dateText = ClockFormatter.dateString(for: date).uppercased()
+        let timeText = ClockFormatter.timeString(for: date, use24Hour: uses24Hour)
+        let secondsText = ClockFormatter.secondsString(for: date)
+        let period = ClockFormatter.periodString(for: date)
 
-            VStack(alignment: .leading, spacing: landscape ? 2 : 5) {
-                Text(dateText)
-                    .font(.system(size: landscape ? 11 : 10, weight: .heavy, design: .rounded))
-                    .tracking(landscape ? 1.2 : 1.4)
-                    .foregroundStyle(theme.secondaryText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+        return VStack(alignment: .leading, spacing: landscape ? 2 : 5) {
+            Text(dateText)
+                .font(.system(size: landscape ? 11 : 10, weight: .heavy, design: .rounded))
+                .tracking(landscape ? 1.2 : 1.4)
+                .foregroundStyle(theme.secondaryText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
 
-                Text(timeText)
-                    .font(.system(size: timeSize, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(theme.primaryText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.45)
-                    .shadow(color: theme.accent.opacity(0.35), radius: 18, x: 0, y: 8)
+            Text(timeText)
+                .font(.system(size: timeSize, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(theme.primaryText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.45)
+                .shadow(color: theme.accent.opacity(0.35), radius: 18, x: 0, y: 8)
 
-                HStack(spacing: 6) {
-                    if !uses24Hour {
-                        Text(period)
-                            .font(.system(size: 11, weight: .heavy, design: .rounded))
-                            .foregroundStyle(theme.primaryText)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(Capsule().fill(Color.white.opacity(0.14)))
-                    }
-
-                    Text(secondsText)
-                        .font(.system(size: landscape ? 19 : 20, weight: .bold, design: .rounded))
-                        .monospacedDigit()
-                        .foregroundStyle(theme.accent)
-
-                    Text("SEC")
-                        .font(.system(size: 9, weight: .heavy, design: .rounded))
-                        .tracking(1.1)
-                        .foregroundStyle(theme.secondaryText)
+            HStack(spacing: 6) {
+                if !uses24Hour {
+                    Text(period)
+                        .font(.system(size: 11, weight: .heavy, design: .rounded))
+                        .foregroundStyle(theme.primaryText)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Color.white.opacity(0.14)))
                 }
+
+                Text(secondsText)
+                    .font(.system(size: landscape ? 19 : 20, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(theme.accent)
+
+                Text("SEC")
+                    .font(.system(size: 9, weight: .heavy, design: .rounded))
+                    .tracking(1.1)
+                    .foregroundStyle(theme.secondaryText)
             }
-            .frame(width: width, alignment: .leading)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(
-                Text(verbatim: "\(dateText), \(ClockFormatter.clockTime(date, use24Hour: uses24Hour)) and \(secondsText) seconds")
-            )
         }
+        .frame(width: width, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            Text(verbatim: "\(dateText), \(ClockFormatter.clockTime(date, use24Hour: uses24Hour)) and \(secondsText) seconds")
+        )
     }
 
     // MARK: - Weather panel
@@ -205,7 +210,6 @@ struct LockScreenView: View {
         .padding(.horizontal, horizontalPadding)
         .padding(.vertical, verticalPadding)
         .frame(width: width, height: height)
-        .background(panelBackground)
     }
 
     private func placeButton(isWide: Bool) -> some View {
@@ -383,14 +387,6 @@ struct LockScreenView: View {
         .padding(.horizontal, 4)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Color.white.opacity(0.07))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.08), lineWidth: 1)
-        )
         .accessibilityElement(children: .combine)
     }
 
@@ -459,21 +455,5 @@ struct LockScreenView: View {
                 .overlay(Capsule().stroke(theme.cardStroke, lineWidth: 1))
         }
         .buttonStyle(.plain)
-    }
-
-    // MARK: - Shared chrome
-
-    private var panelBackground: some View {
-        RoundedRectangle(cornerRadius: 32, style: .continuous)
-            .fill(.ultraThinMaterial)
-            .overlay {
-                RoundedRectangle(cornerRadius: 32, style: .continuous)
-                    .fill(theme.cardFill)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: 32, style: .continuous)
-                    .stroke(theme.cardStroke, lineWidth: 1)
-            }
-            .shadow(color: Color.black.opacity(0.22), radius: 24, x: 0, y: 14)
     }
 }

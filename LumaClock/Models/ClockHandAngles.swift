@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// Rotation angles for an analog clock, in degrees clockwise from 12 o'clock.
@@ -18,5 +19,18 @@ struct ClockHandAngles: Equatable {
         hour = hours * 30
         minute = minutes * 6
         second = seconds * 6
+    }
+}
+
+/// Shared dial geometry. Every tick, numeral, and hand uses this one conversion from
+/// degrees clockwise from 12 o'clock to a point on screen, so hands can never be
+/// drawn with mismatched units.
+enum ClockDialGeometry {
+    static func point(center: CGPoint, radius: CGFloat, degrees: Double) -> CGPoint {
+        let radians = degrees * .pi / 180
+        return CGPoint(
+            x: center.x + CGFloat(sin(radians)) * radius,
+            y: center.y - CGFloat(cos(radians)) * radius
+        )
     }
 }

@@ -3,11 +3,13 @@ import SwiftUI
 /// Persistent bottom dock for switching between the six color themes.
 struct ThemeDock: View {
     @Binding var selectedID: String
+    /// Renders the active mood in its darker variant; the six swatches stay the same.
+    @Binding var isDarkMode: Bool
     /// Slim single-row dock used in landscape, where vertical space is tight.
     var compact: Bool = false
 
     private var activeTheme: ClockTheme {
-        ClockTheme.theme(for: selectedID)
+        ClockTheme.theme(for: selectedID, darkMode: isDarkMode)
     }
 
     var body: some View {
@@ -19,12 +21,15 @@ struct ThemeDock: View {
                         .tracking(1.7)
                         .foregroundStyle(activeTheme.secondaryText)
 
-                    Spacer(minLength: 8)
+                    Spacer(minLength: 6)
 
                     Text(activeTheme.tagline)
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundStyle(activeTheme.accent)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+
+                    darkModeToggle
                 }
             }
 
@@ -47,6 +52,40 @@ struct ThemeDock: View {
                 .fill(activeTheme.cardStroke)
                 .frame(height: 1)
         }
+    }
+
+    /// One-tap Dark Mode switch for the active mood, right beside the six themes.
+    private var darkModeToggle: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.35)) {
+                isDarkMode.toggle()
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: isDarkMode ? "moon.fill" : "moon")
+                    .font(.system(size: 10, weight: .bold))
+
+                Text("Dark")
+                    .font(.system(size: 11, weight: .heavy, design: .rounded))
+            }
+            .foregroundStyle(isDarkMode ? Color(hex: 0x06101C) : activeTheme.primaryText)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background(
+                Capsule().fill(isDarkMode ? activeTheme.accent : activeTheme.cardFill)
+            )
+            .overlay(
+                Capsule().stroke(
+                    isDarkMode ? Color.clear : activeTheme.cardStroke,
+                    lineWidth: 1
+                )
+            )
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Dark Mode")
+        .accessibilityValue(isDarkMode ? "On" : "Off")
+        .accessibilityIdentifier("dark-mode-toggle")
     }
 
     private func themeButton(for item: ClockTheme) -> some View {

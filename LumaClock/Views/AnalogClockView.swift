@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// A real analog clock: ticking second hand, sweeping minute and hour hands.
+/// A real analog clock: ticking second hand, sweeping hour and minute hands.
+/// The caller supplies the date so the dial always shows the exact instant the
+/// digital clock is displaying.
 struct AnalogClockView: View {
     let theme: ClockTheme
+    let date: Date
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1.0)) { context in
-            clockFace(at: context.date)
-        }
-        .aspectRatio(1, contentMode: .fit)
+        clockFace(at: date)
+            .aspectRatio(1, contentMode: .fit)
     }
 
     private func clockFace(at date: Date) -> some View {
@@ -24,8 +25,8 @@ struct AnalogClockView: View {
                     .fill(
                         RadialGradient(
                             colors: [
-                                Color.white.opacity(0.10),
-                                Color.black.opacity(0.22)
+                                Color.white.opacity(theme.isDark ? 0.06 : 0.10),
+                                Color.black.opacity(theme.isDark ? 0.30 : 0.22)
                             ],
                             center: .center,
                             startRadius: 0,
@@ -47,13 +48,15 @@ struct AnalogClockView: View {
                 }
 
                 ForEach(1...12, id: \.self) { hour in
-                    let angle = Double(hour) * .pi / 6
                     Text("\(hour)")
                         .font(.system(size: side * 0.080, weight: .heavy, design: .rounded))
                         .foregroundStyle(hour == 12 ? theme.accent : theme.primaryText.opacity(0.92))
                         .position(
-                            x: center.x + CGFloat(sin(angle)) * radius * 0.71,
-                            y: center.y - CGFloat(cos(angle)) * radius * 0.71
+                            ClockDialGeometry.point(
+                                center: center,
+                                radius: radius * 0.71,
+                                degrees: Double(hour) * 30
+                            )
                         )
                 }
 
@@ -80,13 +83,17 @@ struct AnalogClockView: View {
 
         for tick in 0..<60 {
             let isMajor = tick % 5 == 0
-            let angle = Double(tick) * .pi / 30
+            let degrees = Double(tick) * 6
             let outer = radius * 0.94
             let inner = radius * (isMajor ? 0.85 : 0.895)
 
             var path = Path()
-            path.move(to: point(center: center, radius: inner, angle: angle))
-            path.addLine(to: point(center: center, radius: outer, angle: angle))
+            path.move(
+                to: ClockDialGeometry.point(center: center, radius: inner, degrees: degrees)
+            )
+            path.addLine(
+                to: ClockDialGeometry.point(center: center, radius: outer, degrees: degrees)
+            )
 
             context.stroke(
                 path,
@@ -100,15 +107,14 @@ struct AnalogClockView: View {
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
         let radius = min(size.width, size.height) / 2
 
-        // ClockHandAngles are in degrees; the drawing helpers below work in radians.
-        let degreesToRadians = Double.pi / 180
-
+        // ClockHandAngles are already in degrees clockwise from 12 o'clock, the same
+        // unit ClockDialGeometry expects.
         drawHand(
             in: &context,
             center: center,
             length: radius * 0.48,
             tail: 0,
-            angle: angles.hour * degreesToRadians,
+            degrees: angles.hour,
             color: theme.primaryText,
             width: radius * 0.052
         )
@@ -117,7 +123,7 @@ struct AnalogClockView: View {
             center: center,
             length: radius * 0.68,
             tail: 0,
-            angle: angles.minute * degreesToRadians,
+            degrees: angles.minute,
             color: theme.primaryText,
             width: radius * 0.034
         )
@@ -126,7 +132,7 @@ struct AnalogClockView: View {
             center: center,
             length: radius * 0.77,
             tail: radius * 0.16,
-            angle: angles.second * degreesToRadians,
+            degrees: angles.second,
             color: theme.accent,
             width: radius * 0.018
         )
@@ -137,25 +143,22 @@ struct AnalogClockView: View {
         center: CGPoint,
         length: CGFloat,
         tail: CGFloat,
-        angle: Double,
+        degrees: Double,
         color: Color,
         width: CGFloat
     ) {
         var path = Path()
-        path.move(to: point(center: center, radius: -tail, angle: angle))
-        path.addLine(to: point(center: center, radius: length, angle: angle))
+        path.move(
+            to: ClockDialGeometry.point(center: center, radius: -tail, degrees: degrees)
+        )
+        path.addLine(
+            to: ClockDialGeometry.point(center: center, radius: length, degrees: degrees)
+        )
 
         context.stroke(
             path,
             with: .color(color),
             style: StrokeStyle(lineWidth: width, lineCap: .round)
-        )
-    }
-
-    private func point(center: CGPoint, radius: CGFloat, angle: Double) -> CGPoint {
-        CGPoint(
-            x: center.x + CGFloat(sin(angle)) * radius,
-            y: center.y - CGFloat(cos(angle)) * radius
         )
     }
 }

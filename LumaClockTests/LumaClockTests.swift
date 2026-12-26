@@ -1,3 +1,6 @@
+import CoreGraphics
+import SwiftUI
+import UIKit
 import XCTest
 @testable import LumaClock
 
@@ -103,6 +106,44 @@ final class ClockHandAnglesTests: XCTestCase {
         XCTAssertEqual(angles.minute, 0.05, accuracy: 0.0001)
         XCTAssertEqual(angles.hour, 300.00417, accuracy: 0.001)
     }
+
+    func testDialGeometryMapsDegreesClockwiseFromTwelve() {
+        let center = CGPoint(x: 10, y: 20)
+
+        let top = ClockDialGeometry.point(center: center, radius: 100, degrees: 0)
+        XCTAssertEqual(top.x, 10, accuracy: 0.0001)
+        XCTAssertEqual(top.y, -80, accuracy: 0.0001)
+
+        let right = ClockDialGeometry.point(center: center, radius: 100, degrees: 90)
+        XCTAssertEqual(right.x, 110, accuracy: 0.0001)
+        XCTAssertEqual(right.y, 20, accuracy: 0.0001)
+
+        let bottom = ClockDialGeometry.point(center: center, radius: 100, degrees: 180)
+        XCTAssertEqual(bottom.x, 10, accuracy: 0.0001)
+        XCTAssertEqual(bottom.y, 120, accuracy: 0.0001)
+
+        let left = ClockDialGeometry.point(center: center, radius: 100, degrees: 270)
+        XCTAssertEqual(left.x, -90, accuracy: 0.0001)
+        XCTAssertEqual(left.y, 20, accuracy: 0.0001)
+    }
+
+    func testHandAnglesPointWhereTheClockSays() {
+        // 3:00:00 - the hour hand points due right (3 o'clock).
+        let three = ClockHandAngles(date: date(hour: 3, minute: 0, second: 0), timeZone: gmt)
+        let hourTip = ClockDialGeometry.point(center: .zero, radius: 100, degrees: three.hour)
+        XCTAssertEqual(hourTip.x, 100, accuracy: 0.0001)
+        XCTAssertEqual(hourTip.y, 0, accuracy: 0.0001)
+
+        // 6:30:15 - the hour hand points below-left (between 6 and 7) and the
+        // second hand points due left (9 o'clock).
+        let halfPast = ClockHandAngles(date: date(hour: 6, minute: 30, second: 15), timeZone: gmt)
+        let halfHour = ClockDialGeometry.point(center: .zero, radius: 100, degrees: halfPast.hour)
+        XCTAssertEqual(halfHour.x, -26.09, accuracy: 0.05)
+        XCTAssertEqual(halfHour.y, 96.54, accuracy: 0.05)
+        let second = ClockDialGeometry.point(center: .zero, radius: 100, degrees: halfPast.second)
+        XCTAssertEqual(second.x, -100, accuracy: 0.0001)
+        XCTAssertEqual(second.y, 0, accuracy: 0.0001)
+    }
 }
 
 final class AppConfigurationTests: XCTestCase {
@@ -125,6 +166,51 @@ final class ClockThemeTests: XCTestCase {
     func testThemeLookupAndFallback() {
         XCTAssertEqual(ClockTheme.theme(for: "sunset").name, "Sunset")
         XCTAssertEqual(ClockTheme.theme(for: "not-a-real-theme").id, ClockTheme.aurora.id)
+        let fallbackDark = ClockTheme.theme(for: "not-a-real-theme", darkMode: true)
+        XCTAssertEqual(fallbackDark.id, ClockTheme.aurora.id)
+        XCTAssertTrue(fallbackDark.isDark)
+    }
+
+    func testDarkModeKeepsEachThemeAndDeepensTheBackdrop() {
+        XCTAssertEqual(ClockTheme.all.count, 6)
+        for base in ClockTheme.all {
+            XCTAssertFalse(base.isDark)
+            let dark = ClockTheme.theme(for: base.id, darkMode: true)
+
+            XCTAssertTrue(dark.isDark)
+            XCTAssertEqual(dark.id, base.id)
+            XCTAssertEqual(dark.name, base.name)
+            XCTAssertEqual(dark.tagline, base.tagline)
+            XCTAssertEqual(dark.background.count, base.background.count)
+            XCTAssertEqual(dark.orbs.count, base.orbs.count)
+            XCTAssertEqual(dark.swatch.count, base.swatch.count)
+
+            for (baseColor, darkColor) in zip(base.background, dark.background) {
+                XCTAssertLessThan(luminance(of: darkColor), luminance(of: baseColor))
+            }
+
+            // Accents stay identical so each mood keeps its identity in dark mode.
+            XCTAssertEqual(components(of: dark.accent), components(of: base.accent))
+            XCTAssertEqual(components(of: dark.accentSecondary), components(of: base.accentSecondary))
+
+            // Darkening a dark theme again is a no-op.
+            XCTAssertEqual(dark.darkVariant.id, dark.id)
+            XCTAssertTrue(dark.darkVariant.isDark)
+        }
+    }
+
+    private func components(of color: Color) -> [CGFloat] {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        UIColor(color).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        return [red, green, blue, alpha]
+    }
+
+    private func luminance(of color: Color) -> CGFloat {
+        let parts = components(of: color)
+        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
     }
 }
 
