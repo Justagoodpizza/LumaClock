@@ -21,10 +21,10 @@ A native SwiftUI clock for iPhone with live local weather, six animated color th
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshot.png" width="330" alt="LumaClock showing a live clock, live weather for New York, and the Aurora theme dock on an iPhone 17 simulator">
+  <img src="docs/screenshot.png" width="330" alt="LumaClock showing a live clock, live weather for New York, and the Aurora theme dock on an iPhone 17e simulator">
 </p>
 
-The screenshot above was captured automatically by CI from the iOS Simulator running the Debug build. The workflow seeds a saved New York place before launch so the weather card renders the same way on every run. It then captures the Lock Screen mode and the landscape dashboard (both main and Lock Screen) the same way, and attaches all four fresh simulator screenshots as the `LumaClock-simulator-screenshot` artifact.
+The screenshot above was captured automatically by CI from the iOS Simulator running the Debug build. The workflow seeds a saved New York place before launch so the weather card renders the same way on every run. It then captures the Lock Screen mode and the landscape dashboard (both main and Lock Screen) the same way, rotating the landscape captures upright, and attaches all four fresh simulator screenshots as the `LumaClock-simulator-screenshot` artifact.
 
 | Theme | Palette |
 | --- | --- |
