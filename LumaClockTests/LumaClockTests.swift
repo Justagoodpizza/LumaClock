@@ -65,9 +65,10 @@ final class ClockHandAnglesTests: XCTestCase {
     }
 
     func testHandsSweepWithSmallerUnits() {
-        // 6:30:15 means the hour hand is halfway past 6 and the minute hand is halfway past 30.
+        // 6:30:15 means the hour hand has moved half a minute past 6:30 (6.50417 * 30 = 195.125 degrees)
+        // and the minute hand is halfway past 30.
         let angles = ClockHandAngles(date: date(hour: 6, minute: 30, second: 15), timeZone: gmt)
-        XCTAssertEqual(angles.hour, 195, accuracy: 0.0001)
+        XCTAssertEqual(angles.hour, 195.125, accuracy: 0.0001)
         XCTAssertEqual(angles.minute, 181.5, accuracy: 0.0001)
         XCTAssertEqual(angles.second, 90, accuracy: 0.0001)
     }
