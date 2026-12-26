@@ -137,9 +137,9 @@ jobs:
           **LumaClock ${VERSION}** — an unsigned iPhone and iPad build (iOS 17+) with live time, local weather, six animated color themes (with Dark Mode), a landscape dashboard, and a frameless lock-screen mode.
 
           ### Highlights
-          - **Lock Screen layout settings** — a new settings menu moves the clock panel to either side, places the digital readout above or below the analog dial, and resizes the digital clock, analog clock, and weather panel, with a one-tap reset. Changes apply immediately and are remembered between launches.
-          - **iPad support** — the app now runs on iPad as well as iPhone, with content capped and centered so it stays readable at tablet widths in portrait and landscape.
-          - Everything from 1.2.0 carries over: Dark Mode for all six moods, the frameless Lock Screen, and analog hands that always match the digital readout.
+          - **Developer options in Lock Screen Layout** — a new toggle at the bottom of the Lock Screen Layout settings replaces the Small, Medium, and Large size pickers with one slider per element (digital clock, analog clock, weather panel), each able to scale from 0.5× to 2.0×, past the tier limits.
+          - The 1.3.0 Lock Screen layout settings keep working: clock placement on either side, digital readout above or below the analog dial, three size tiers for each element, and a one-tap reset.
+          - Everything else carries over: Dark Mode for all six moods, the frameless Lock Screen, iPad support, and analog hands that always match the digital readout.
 
           ### Download
           - \`LumaClock-${VERSION}-unsigned.ipa\`
