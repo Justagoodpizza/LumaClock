@@ -137,7 +137,7 @@ jobs:
           **LumaClock ${VERSION}** — an unsigned iPhone build (iOS 17+) with live time, local weather, six animated color themes (now with Dark Mode), a landscape dashboard, and a frameless lock-screen mode.
 
           ### Highlights
-          - **Dark Mode** — a new toggle in the mood dock (and under Display settings) deepens all six moods (Aurora, Sunset, Midnight, Tidal, Blossom, Ember) with a darker backdrop, softer glows, and ink-dark cards while keeping each theme's accent colors.
+          - **Dark Mode** — a new toggle in the mood dock (and under Display settings) deepens all six moods (Aurora, Sunset, Midnight, Tidal, Blossom, Ember) with a darker backdrop, softer glows, and ink-dark cards while keeping the accent colors of every mood.
           - **Cleaner Lock Screen** — removed the frosted gray panels behind the digital clock, analog clock, and weather; everything now sits directly on the animated theme background.
           - **Analog clock accuracy** — the hour, minute, and second hands share one degree-based dial geometry and tick from the same date as the digital readout, so the hands always match the time shown.
           - Landscape mode, 12/24-hour time, °F/°C, city search, saved place, and all six color moods keep working in every mode.
