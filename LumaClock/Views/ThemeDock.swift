@@ -24,15 +24,15 @@ struct ThemeDock: View {
                     .lineLimit(1)
             }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(ClockTheme.all) { item in
-                        themeButton(for: item)
-                    }
+            // All six moods stay visible at once and share the available width evenly,
+            // from the narrowest iPhone SE up to the largest Pro Max.
+            HStack(spacing: 0) {
+                ForEach(ClockTheme.all) { item in
+                    themeButton(for: item)
+                        .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, 2)
-                .padding(.vertical, 3)
             }
+            .padding(.vertical, 3)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
@@ -63,27 +63,29 @@ struct ThemeDock: View {
                                 endPoint: .bottomTrailing
                             )
                         )
-                        .frame(width: 38, height: 38)
+                        .frame(width: 36, height: 36)
 
                     if isSelected {
                         Circle()
                             .stroke(activeTheme.primaryText, lineWidth: 2.5)
-                            .frame(width: 48, height: 48)
+                            .frame(width: 44, height: 44)
 
                         Image(systemName: "checkmark")
-                            .font(.system(size: 13, weight: .heavy))
+                            .font(.system(size: 12, weight: .heavy))
                             .foregroundStyle(.white)
                             .shadow(color: .black.opacity(0.4), radius: 3, x: 0, y: 1)
                     }
                 }
-                .frame(width: 50, height: 50)
+                .frame(width: 46, height: 46)
 
                 Text(item.name)
                     .font(.system(size: 11, weight: isSelected ? .bold : .medium, design: .rounded))
                     .foregroundStyle(isSelected ? activeTheme.primaryText : activeTheme.secondaryText)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity)
             }
-            .frame(width: 56)
+            .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

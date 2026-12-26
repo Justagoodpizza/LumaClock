@@ -112,25 +112,6 @@ jobs:
           ls -lh build
           cat "build/$IPA_NAME.sha256"
 
-      - name: Capture simulator screenshot
-        id: screenshot
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          UDID="${{ steps.tests.outputs.sim_udid }}"
-          APP="$RUNNER_TEMP/SimulatorDerivedData/Build/Products/Debug-iphonesimulator/LumaClock.app"
-          test -d "$APP"
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$APP"
-          xcrun simctl privacy "$UDID" grant location com.justagoodpizza.lumaclock || true
-          xcrun simctl location "$UDID" set 40.7128,-74.0060 || true
-          xcrun simctl launch "$UDID" com.justagoodpizza.lumaclock
-          sleep 8
-          mkdir -p build/screenshot
-          xcrun simctl io "$UDID" screenshot build/screenshot/LumaClock.png
-          ls -lh build/screenshot/LumaClock.png
-
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
@@ -139,15 +120,6 @@ jobs:
             build/*.ipa
             build/*.sha256
           if-no-files-found: error
-          retention-days: 30
-
-      - name: Upload simulator screenshot
-        if: steps.screenshot.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: LumaClock-simulator-screenshot
-          path: build/screenshot/LumaClock.png
-          if-no-files-found: ignore
           retention-days: 30
 
       - name: Publish GitHub Release
@@ -184,3 +156,33 @@ jobs:
             gh release create "$TAG" --title "LumaClock ${VERSION}" --notes "$NOTES" --verify-tag --latest
           fi
           gh release upload "$TAG" "$IPA" "$CHECKSUM" --clobber
+
+      # The screenshot is best-effort and runs last so it can never delay the IPA or a tagged release.
+      - name: Capture simulator screenshot
+        id: screenshot
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          UDID="${{ steps.tests.outputs.sim_udid }}"
+          APP="$RUNNER_TEMP/SimulatorDerivedData/Build/Products/Debug-iphonesimulator/LumaClock.app"
+          test -d "$APP"
+          mkdir -p build/screenshot
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant location com.justagoodpizza.lumaclock || true
+          xcrun simctl location "$UDID" set 40.7128,-74.0060 || true
+          xcrun simctl launch "$UDID" com.justagoodpizza.lumaclock
+          sleep 8
+          xcrun simctl io "$UDID" screenshot build/screenshot/LumaClock.png
+          ls -lh build/screenshot/LumaClock.png
+
+      - name: Upload simulator screenshot
+        if: steps.screenshot.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LumaClock-simulator-screenshot
+          path: build/screenshot/LumaClock.png
+          if-no-files-found: ignore
+          retention-days: 30

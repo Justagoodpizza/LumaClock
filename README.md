@@ -18,16 +18,20 @@ A native SwiftUI clock for iPhone with live local weather and six animated color
 
 ## Screenshots
 
-| Theme | What changes |
-| --- | --- |
-| Aurora | Deep teal night with mint and periwinkle light |
-| Sunset | Plum dusk with amber and rose glow |
-| Midnight | Near-black indigo with cool blue orbs |
-| Tidal | Ocean blue with cyan and azure light |
-| Blossom | Soft violet with pink and lilac glow |
-| Ember | Charcoal ember with orange and gold light |
+<p align="center">
+  <img src="docs/screenshot.png" width="330" alt="LumaClock showing a live clock, current weather for New York, and the Aurora theme dock on an iPhone 17 simulator">
+</p>
 
-Screenshots from the iOS Simulator are captured by CI and attached to each workflow run as the `LumaClock-simulator-screenshot` artifact.
+The screenshot above was captured automatically by CI from the iOS Simulator running the Debug build. Each workflow run also attaches its fresh simulator screenshot as the `LumaClock-simulator-screenshot` artifact.
+
+| Theme | Palette |
+| --- | --- |
+| **Aurora** | Deep teal night with mint and periwinkle light |
+| **Sunset** | Plum dusk with amber and rose glow |
+| **Midnight** | Near-black indigo with cool blue orbs |
+| **Tidal** | Ocean blue with cyan and azure light |
+| **Blossom** | Soft violet with pink and lilac glow |
+| **Ember** | Charcoal ember with orange and gold light |
 
 ## Install on your iPhone
 
@@ -86,8 +90,8 @@ The **iOS Build** workflow runs on every push to `main`, every pull request, and
 3. Builds the Release app for `iphoneos` with code signing disabled.
 4. Packages `Payload/LumaClock.app` into `LumaClock-<version>-unsigned.ipa`, writes a SHA-256 file, and verifies the archive contents.
 5. Uploads the IPA + checksum as the `LumaClock-unsigned-ipa` artifact. Pushes to `main` produce `LumaClock-1.0.0-main.<run>-unsigned.ipa`.
-6. Best-effort launches the app in the Simulator and uploads a screenshot artifact.
-7. On a `v*` tag, creates or updates a GitHub Release and attaches the IPA and checksum.
+6. On a `v*` tag, creates or updates a GitHub Release and attaches the IPA and checksum.
+7. Best-effort launches the app in the Simulator and uploads a screenshot artifact (last, with its own timeout, so it can never delay the IPA or a tagged release).
 
 ### Publishing a new release
 
