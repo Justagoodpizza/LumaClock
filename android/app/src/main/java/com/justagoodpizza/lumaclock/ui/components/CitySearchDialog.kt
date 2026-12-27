@@ -256,20 +256,27 @@ fun CitySearchDialog(
                     }
                 }
                 errorMessage != null -> {
-                    StatusView(R.drawable.ic_warning, "Search unavailable", errorMessage!!)
+                    StatusView(
+                        R.drawable.ic_warning,
+                        "Search unavailable",
+                        errorMessage!!,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
                 results.isEmpty() -> {
                     if (hasSearched) {
                         StatusView(
                             R.drawable.ic_search,
                             "No matches",
-                            "Try a different spelling or a nearby larger town."
+                            "Try a different spelling or a nearby larger town.",
+                            modifier = Modifier.weight(1f)
                         )
                     } else {
                         StatusView(
                             R.drawable.ic_globe,
                             "Find any city",
-                            "Type at least two letters to search for a place."
+                            "Type at least two letters to search for a place.",
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
@@ -341,16 +348,19 @@ fun CitySearchDialog(
 }
 
 @Composable
-private fun StatusView(iconRes: Int, title: String, message: String) {
+private fun StatusView(
+    iconRes: Int,
+    title: String,
+    message: String,
+    modifier: Modifier = Modifier
+) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .weight(1f)
-            .padding(horizontal = 36.dp),
-        )
-    {
+            .padding(horizontal = 36.dp)
+    ) {
         Icon(
             painter = painterResource(iconRes),
             contentDescription = null,

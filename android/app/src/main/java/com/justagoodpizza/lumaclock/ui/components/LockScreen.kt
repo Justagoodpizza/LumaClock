@@ -32,6 +32,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.justagoodpizza.lumaclock.R
 import com.justagoodpizza.lumaclock.model.ClockFormatter
@@ -43,8 +45,6 @@ import com.justagoodpizza.lumaclock.model.WeatherUnits
 import com.justagoodpizza.lumaclock.ui.LumaRoundedFamily
 import com.justagoodpizza.lumaclock.ui.WeatherViewModel
 import com.justagoodpizza.lumaclock.ui.weatherIconRes
-import kotlin.math.max
-import kotlin.math.min
 
 /**
  * Full-screen, lock-screen-style clock: digital time and an analog dial on one side,

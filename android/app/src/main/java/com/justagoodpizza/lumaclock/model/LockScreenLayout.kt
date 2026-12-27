@@ -92,7 +92,7 @@ data class LockScreenLayout(
         )
 
         private fun clampScale(scale: Float): Float =
-            min(max(scale, DEVELOPER_SCALE_RANGE.lower), DEVELOPER_SCALE_RANGE.upper)
+            min(max(scale, DEVELOPER_SCALE_RANGE.start), DEVELOPER_SCALE_RANGE.end)
     }
 
     /** Scales applied to the built-in size math. In developer mode each tier collapses to its slider value. */

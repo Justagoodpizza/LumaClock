@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalAccessibility
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -44,6 +43,7 @@ import com.justagoodpizza.lumaclock.model.ClockDialGeometry
 import com.justagoodpizza.lumaclock.model.ClockHandAngles
 import com.justagoodpizza.lumaclock.model.ClockTheme
 import com.justagoodpizza.lumaclock.ui.LumaRoundedFamily
+import com.justagoodpizza.lumaclock.ui.rememberReduceMotionEnabled
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -70,7 +70,7 @@ fun LaunchAnimation(
     onFinished: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val reduceMotion = LocalAccessibility.current.isReduceMotionEnabled
+    val reduceMotion = rememberReduceMotionEnabled()
 
     var iconShown by remember { mutableStateOf(false) }
     var shownLetterCount by remember { mutableStateOf(0) }

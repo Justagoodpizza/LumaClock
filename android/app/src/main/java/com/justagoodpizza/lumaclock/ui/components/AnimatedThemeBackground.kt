@@ -5,10 +5,12 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -16,14 +18,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalAccessibility
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.Size
 import androidx.compose.ui.unit.dp
 import com.justagoodpizza.lumaclock.model.ClockTheme
+import com.justagoodpizza.lumaclock.ui.rememberReduceMotionEnabled
 import kotlin.math.roundToInt
 
 /**
@@ -35,7 +37,7 @@ fun AnimatedThemeBackground(
     theme: ClockTheme,
     modifier: Modifier = Modifier
 ) {
-    val reduceMotion = LocalAccessibility.current.isReduceMotionEnabled
+    val reduceMotion = rememberReduceMotionEnabled()
     val transition = rememberInfiniteTransition(label = "orbs")
 
     val progress: State<Float> = if (reduceMotion) {

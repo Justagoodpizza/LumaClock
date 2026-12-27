@@ -55,7 +55,6 @@ fun LockScreenSettingsSheet(
         containerColor = Color(0xFF0E1622),
         contentColor = Color.White,
         tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
         shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
     ) {
         Column(
@@ -307,10 +306,9 @@ private fun DeveloperSlider(
             valueRange = LockScreenLayout.DEVELOPER_SCALE_RANGE,
             steps = 149,
             colors = androidx.compose.material3.SliderDefaults.colors(
-                activeThumbColor = theme.accent,
+                thumbColor = theme.accent,
                 activeTrackColor = theme.accent,
-                inactiveTrackColor = Color.White.copy(alpha = 0.18f),
-                inactiveThumbColor = Color.White.copy(alpha = 0.18f)
+                inactiveTrackColor = Color.White.copy(alpha = 0.18f)
             )
         )
     }

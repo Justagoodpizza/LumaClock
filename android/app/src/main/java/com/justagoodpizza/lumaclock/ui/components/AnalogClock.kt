@@ -81,7 +81,8 @@ fun AnalogClock(
                 else theme.secondaryText.copy(alpha = 0.32f),
                 start = ClockDialGeometry.point(center, inner, degrees),
                 end = ClockDialGeometry.point(center, outer, degrees),
-                strokeWidth = (if (isMajor) 2.2f else 1.1f) * density.density,
+                // Inside DrawScope, `density` is already the Float scale factor.
+                strokeWidth = (if (isMajor) 2.2f else 1.1f) * density,
                 cap = androidx.compose.ui.graphics.StrokeCap.Round
             )
         }

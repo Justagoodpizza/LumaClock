@@ -36,7 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -190,7 +190,7 @@ private fun PortraitLayout(
                 Column(
                     modifier = Modifier
                         .widthIn(max = 780.dp)
-                        .padding(horizontal = 20.dp, top = 6.dp)
+                        .padding(start = 20.dp, end = 20.dp, top = 6.dp)
                 ) {
                     TopBar(
                         theme = theme,
@@ -257,7 +257,7 @@ private fun LandscapeLayout(
                 Modifier
                     .fillMaxWidth()
                     .widthIn(max = 1180.dp)
-                    .padding(horizontal = 18.dp, top = 6.dp)
+                    .padding(start = 18.dp, end = 18.dp, top = 6.dp)
             ) {
                 Column(Modifier.weight(1f)) {
                     TopBar(

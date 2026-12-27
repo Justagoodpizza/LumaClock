@@ -32,7 +32,7 @@ class Prefs(context: Context) {
 }
 
 /** A persisted value exposed as Compose state; writes go straight to SharedPreferences. */
-class PersistedString(prefs: Prefs, private val key: String, default: String) {
+class PersistedString(private val prefs: Prefs, private val key: String, default: String) {
     val state: MutableState<String> = mutableStateOf(prefs.getString(key, default))
 
     fun set(value: String) {
@@ -41,7 +41,7 @@ class PersistedString(prefs: Prefs, private val key: String, default: String) {
     }
 }
 
-class PersistedBool(prefs: Prefs, private val key: String, default: Boolean) {
+class PersistedBool(private val prefs: Prefs, private val key: String, default: Boolean) {
     val state: MutableState<Boolean> = mutableStateOf(prefs.getBoolean(key, default))
 
     fun set(value: Boolean) {
@@ -50,7 +50,7 @@ class PersistedBool(prefs: Prefs, private val key: String, default: Boolean) {
     }
 }
 
-class PersistedFloat(prefs: Prefs, private val key: String, default: Float) {
+class PersistedFloat(private val prefs: Prefs, private val key: String, default: Float) {
     val state: MutableState<Float> = mutableStateOf(prefs.getFloat(key, default))
 
     fun set(value: Float) {

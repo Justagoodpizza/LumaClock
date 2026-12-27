@@ -64,7 +64,8 @@ fun ThemeDock(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = if (compact) 14.dp else 20.dp,
+                    start = if (compact) 14.dp else 20.dp,
+                    end = if (compact) 14.dp else 20.dp,
                     top = if (compact) 7.dp else 12.dp,
                     bottom = if (compact) 5.dp else 8.dp
                 ),
