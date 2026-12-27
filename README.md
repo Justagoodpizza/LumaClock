@@ -6,6 +6,8 @@
 A native SwiftUI clock for iPhone and iPad with live local weather, six animated color themes, a landscape dashboard, and a lock-screen mode.
 
 > **Grab the app:** download the latest unsigned `.ipa` from [GitHub Releases](https://github.com/Justagoodpizza/LumaClock/releases/latest), then re-sign it for your iPhone or iPad with a free or paid Apple ID (see [Install on your iPhone or iPad](#install-on-your-iphone-or-ipad)).
+>
+> **Android:** the same release also carries `LumaClock-<version>-android.apk` — a debug-signed Kotlin + Jetpack Compose build you can side-load directly (allow *install unknown apps* for wherever you open it). Android 11+ required.
 
 ## What it does
 
@@ -64,6 +66,7 @@ Select the **LumaClock** scheme, pick your iPhone or iPad under Run destinations
 ## How it is built
 
 - **SwiftUI**, iOS 17.0+, iPhone and iPad, portrait and landscape. No third-party packages.
+- **Android port** (`android/`): a native Kotlin + Jetpack Compose build of the same app — same model/service/viewmodel/screen architecture, the same Open-Meteo endpoints, the same preference keys, and the same launch animation. The Android Build workflow runs its 31 unit tests and packages a debug-signed APK for side-loading.
 - **Pattern:** a small value-type model layer (`Models/`), services for networking and Core Location (`Services/`), one `@MainActor` observable store (`ViewModels/WeatherStore.swift`), and focused SwiftUI views (`Views/`).
 - **Time** is formatted with fixed-locale `DateFormatter` instances so 12/24-hour mode is consistent, and hourly labels use the forecast's own time zone. The analog clock's hand angles are computed by a small testable value type (`ClockHandAngles`) and mapped to the dial by `ClockDialGeometry.point(center:radius:degrees:)`, which is shared by ticks, numerals, and hands. The digital and analog clocks read from the same `TimelineView` date, so they can never disagree.
 - **Theme variants** live on `ClockTheme`: `darkVariant` keeps a theme's id, name, swatches, and accents while deepening its backdrop to 48% brightness and switching cards to ink-dark fills. `ClockTheme.theme(for:darkMode:)` resolves the active mood for every view.
