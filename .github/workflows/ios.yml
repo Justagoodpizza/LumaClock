@@ -134,12 +134,13 @@ jobs:
           IPA="build/LumaClock-${VERSION}-unsigned.ipa"
           CHECKSUM="${IPA}.sha256"
           NOTES=$(cat <<EOF
-          **LumaClock ${VERSION}** — an unsigned iPhone and iPad build (iOS 17+) with live time, local weather, six animated color themes (with Dark Mode), a landscape dashboard, a frameless lock-screen mode, and a new launch animation.
+          **LumaClock ${VERSION}** — a patch release on top of 1.5.0: a build-version readout, a hardened launch animation, and CI proof of the animation.
 
           ### Highlights
-          - **Launch animation** — opening the app now plays a short brand moment: the sun mark springs in, the LUMA CLOCK wordmark staggers up, and a mini analog dial winds from 12:00 to the current time before everything dissolves into the app. Tap anywhere to skip; it plays once per launch, and Reduce Motion gets a fade-only version.
-          - **Developer options in Lock Screen Layout** — the toggle at the bottom of the Lock Screen Layout settings replaces the Small, Medium, and Large size pickers with one slider per element (digital clock, analog clock, weather panel), each able to scale from 0.5× to 2.0×, past the tier limits.
-          - Everything else carries over: the full Lock Screen layout settings, Dark Mode for all six moods, the frameless Lock Screen, iPad support, and analog hands that always match the digital readout.
+          - **Version readout** — the Lock Screen Layout settings sheet now shows the app version and build at the bottom, so it is always clear which build is installed.
+          - **Launch animation hardening** — the launch overlay now carries a failsafe that dismisses it after five seconds no matter what, and the choreography restarts cleanly if it is ever cancelled, so the launch screen can never get stuck.
+          - **CI proof** — the screenshot workflow now freezes the launch animation mid wind-up and captures it, so every build is verified to render the animation.
+          - The 1.5.0 launch animation itself is unchanged: the sun mark springs in, the wordmark staggers up, the dial winds from 12:00 to the current time, tap anywhere to skip, and it plays once per cold launch. Resuming from the background does not replay it, by design.
 
           ### Download
           - \`LumaClock-${VERSION}-unsigned.ipa\`
@@ -218,6 +219,9 @@ jobs:
           capture "LumaClock-LockScreen" -luma.demoScreen lock
           capture "LumaClock-Landscape" -luma.demoScreen landscape
           capture "LumaClock-LockScreen-Landscape" -luma.demoScreen lockLandscape
+          # The launch-animation capture freezes mid wind-up (deterministic) via demoScreen,
+          # so this run proves every build renders the launch animation.
+          capture "LumaClock-LaunchAnimation" -luma.demoScreen launchFreeze
           # Dark-mode captures go last because the demo mode enables the saved Dark Mode setting.
           capture "LumaClock-Dark" -luma.demoScreen dark
           capture "LumaClock-LockScreen-Dark" -luma.demoScreen lockDark

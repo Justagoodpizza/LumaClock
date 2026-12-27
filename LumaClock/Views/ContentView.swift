@@ -91,6 +91,13 @@ struct ContentView: View {
                         showLaunchAnimation = false
                     }
                     .zIndex(1)
+                    .task {
+                        // Failsafe: the normal run finishes in ~1.4s and cancels this
+                        // task when the view leaves; if the choreography ever stalls,
+                        // the overlay still dismisses and the UI stays reachable.
+                        try? await Task.sleep(nanoseconds: 5_000_000_000)
+                        showLaunchAnimation = false
+                    }
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
@@ -293,6 +300,8 @@ struct ContentView: View {
     private func applyDemoScreenIfNeeded() {
         // CI screenshot launches request a demo screen; never cover them with the launch animation.
         guard !demoScreen.isEmpty else { return }
+        // The launch-animation capture keeps the animation playing on purpose.
+        guard demoScreen != "launchFreeze" else { return }
         showLaunchAnimation = false
 
         switch demoScreen {

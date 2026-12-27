@@ -19,6 +19,14 @@ struct LockScreenSettingsSheet: View {
 
     @Environment(\.dismiss) private var dismiss
 
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+    }
+
+    private var appBuild: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -106,6 +114,16 @@ struct LockScreenSettingsSheet: View {
                     Toggle("Developer options", isOn: $developerMode)
                 } footer: {
                     Text("Replaces the Small, Medium, and Large size pickers with one slider per element, able to scale past those limits.")
+                }
+
+                // Build readout, so it is always clear which version is installed.
+                Section {
+                    Text("LumaClock \(appVersion) (build \(appBuild))")
+                        .font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Color.white.opacity(0.35))
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.vertical, 4)
+                        .listRowBackground(Color.clear)
                 }
             }
             .tint(theme.accent)

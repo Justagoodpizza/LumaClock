@@ -164,7 +164,9 @@ struct LaunchAnimationView: View {
     // MARK: - Choreography
 
     private func start() {
-        guard choreography == nil else { return }
+        // Restart even if a previous choreography was cancelled, so the overlay can
+        // never sit frozen between appearances.
+        guard choreography == nil || choreography?.isCancelled == true else { return }
         choreography = Task {
             if reduceMotion {
                 await runReducedMotion()
@@ -174,7 +176,21 @@ struct LaunchAnimationView: View {
         }
     }
 
+    /// CI screenshot aid: `-luma.demoScreen launchFreeze` settles the animation into
+    /// a deterministic mid-wind frame and holds it, so the workflow can capture it.
+    private var isFrozenForScreenshot: Bool {
+        UserDefaults.standard.string(forKey: "luma.demoScreen") == "launchFreeze"
+    }
+
     private func runFull() async {
+        if isFrozenForScreenshot {
+            iconShown = true
+            shownLetterCount = Self.wordmark.count
+            dialShown = true
+            withAnimation(.timingCurve(0.23, 1, 0.32, 1, duration: 0.60)) { sweep = 0.55 }
+            return
+        }
+
         await sleep(0.05)
         guard !Task.isCancelled else { return }
         withAnimation(.spring(duration: 0.5, bounce: 0.2)) { iconShown = true }
