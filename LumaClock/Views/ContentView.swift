@@ -92,6 +92,9 @@ struct ContentView: View {
                     }
                     .zIndex(1)
                     .task {
+                        // The CI launch-animation capture holds the frozen frame on
+                        // purpose; never dismiss it there.
+                        guard demoScreen != "launchFreeze" else { return }
                         // Failsafe: the normal run finishes in ~1.4s and cancels this
                         // task when the view leaves; if the choreography ever stalls,
                         // the overlay still dismisses and the UI stays reachable.
