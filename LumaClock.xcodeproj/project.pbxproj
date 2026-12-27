@@ -29,6 +29,7 @@
 		2FCBEAC18945A99AA6467360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55F82D740ECD30916F5589DF /* Assets.xcassets */; };
 		7F187A182EC6453E9BF3DDE3A8F96B4C /* LockScreenLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B66EB53C34D4B1FBB1C4119B24849ED /* LockScreenLayout.swift */; };
 		2DAC093037114F50B6D829384F89A999 /* LockScreenSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ADC0B25BBB64E4085CEAD726D19609D /* LockScreenSettingsSheet.swift */; };
+		B7D41E93C2F64A0883A5E7129C0D4F6B /* LaunchAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F9C2E71A8B34D6590E1F2476A5B3C81 /* LaunchAnimationView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +67,7 @@
 		B79104760897DDC2D1BC8F1D /* LumaClockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LumaClockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B66EB53C34D4B1FBB1C4119B24849ED /* LockScreenLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenLayout.swift; sourceTree = "<group>"; };
 		6ADC0B25BBB64E4085CEAD726D19609D /* LockScreenSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenSettingsSheet.swift; sourceTree = "<group>"; };
+		4F9C2E71A8B34D6590E1F2476A5B3C81 /* LaunchAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAnimationView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,6 +161,7 @@
 				B4D82F6A1C9E47D3A8F0B2C6 /* AnalogClockView.swift */,
 				C8E2B4D6F0A13C57B9D1E3F5 /* LockScreenView.swift */,
 				6ADC0B25BBB64E4085CEAD726D19609D /* LockScreenSettingsSheet.swift */,
+				4F9C2E71A8B34D6590E1F2476A5B3C81 /* LaunchAnimationView.swift */,
 				AAAE87F70675A008A854D853 /* WeatherCardView.swift */,
 				B0CCF8933AE0B9B885DBD019 /* ThemeDock.swift */,
 				515DAFEACEF455BA8A4987C4 /* CitySearchView.swift */,
@@ -310,6 +313,7 @@
 				D6F1A3C5E7B94D20A4C6E8F0 /* AnalogClockView.swift in Sources */,
 				F0A2C4E6B8D13F57A9C1E3D5 /* LockScreenView.swift in Sources */,
 				2DAC093037114F50B6D829384F89A999 /* LockScreenSettingsSheet.swift in Sources */,
+				B7D41E93C2F64A0883A5E7129C0D4F6B /* LaunchAnimationView.swift in Sources */,
 				34A67071093FE22DC824886D /* WeatherCardView.swift in Sources */,
 				A642A5504886AA9F9F4CC32C /* ThemeDock.swift in Sources */,
 				0A0D2B9AF42EC1B735AB9721 /* CitySearchView.swift in Sources */,
@@ -476,7 +480,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = NO;
@@ -500,7 +504,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = NO;
@@ -517,7 +521,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -533,7 +537,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.justagoodpizza.lumaclock.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

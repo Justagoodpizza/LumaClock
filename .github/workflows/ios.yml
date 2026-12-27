@@ -134,12 +134,12 @@ jobs:
           IPA="build/LumaClock-${VERSION}-unsigned.ipa"
           CHECKSUM="${IPA}.sha256"
           NOTES=$(cat <<EOF
-          **LumaClock ${VERSION}** — an unsigned iPhone and iPad build (iOS 17+) with live time, local weather, six animated color themes (with Dark Mode), a landscape dashboard, and a frameless lock-screen mode.
+          **LumaClock ${VERSION}** — an unsigned iPhone and iPad build (iOS 17+) with live time, local weather, six animated color themes (with Dark Mode), a landscape dashboard, a frameless lock-screen mode, and a new launch animation.
 
           ### Highlights
-          - **Developer options in Lock Screen Layout** — a new toggle at the bottom of the Lock Screen Layout settings replaces the Small, Medium, and Large size pickers with one slider per element (digital clock, analog clock, weather panel), each able to scale from 0.5× to 2.0×, past the tier limits.
-          - The 1.3.0 Lock Screen layout settings keep working: clock placement on either side, digital readout above or below the analog dial, three size tiers for each element, and a one-tap reset.
-          - Everything else carries over: Dark Mode for all six moods, the frameless Lock Screen, iPad support, and analog hands that always match the digital readout.
+          - **Launch animation** — opening the app now plays a short brand moment: the sun mark springs in, the LUMA CLOCK wordmark staggers up, and a mini analog dial winds from 12:00 to the current time before everything dissolves into the app. Tap anywhere to skip; it plays once per launch, and Reduce Motion gets a fade-only version.
+          - **Developer options in Lock Screen Layout** — the toggle at the bottom of the Lock Screen Layout settings replaces the Small, Medium, and Large size pickers with one slider per element (digital clock, analog clock, weather panel), each able to scale from 0.5× to 2.0×, past the tier limits.
+          - Everything else carries over: the full Lock Screen layout settings, Dark Mode for all six moods, the frameless Lock Screen, iPad support, and analog hands that always match the digital readout.
 
           ### Download
           - \`LumaClock-${VERSION}-unsigned.ipa\`

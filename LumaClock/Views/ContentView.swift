@@ -21,6 +21,8 @@ struct ContentView: View {
     @State private var showCitySearch = false
     @State private var showLockScreenSettings = false
     @State private var isLockScreen = false
+    /// The launch animation plays once per app open; CI demo launches skip it.
+    @State private var showLaunchAnimation = true
     @Environment(\.scenePhase) private var scenePhase
 
     /// The active mood, resolved with the optional dark-mode treatment.
@@ -82,6 +84,13 @@ struct ContentView: View {
                             ThemeDock(selectedID: $themeID, isDarkMode: $usesDarkMode)
                         }
                         .transition(.opacity)
+                }
+
+                if showLaunchAnimation {
+                    LaunchAnimationView(theme: theme) {
+                        showLaunchAnimation = false
+                    }
+                    .zIndex(1)
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
@@ -282,6 +291,10 @@ struct ContentView: View {
     // MARK: - Demo / screenshot helpers
 
     private func applyDemoScreenIfNeeded() {
+        // CI screenshot launches request a demo screen; never cover them with the launch animation.
+        guard !demoScreen.isEmpty else { return }
+        showLaunchAnimation = false
+
         switch demoScreen {
         case "lock":
             isLockScreen = true
