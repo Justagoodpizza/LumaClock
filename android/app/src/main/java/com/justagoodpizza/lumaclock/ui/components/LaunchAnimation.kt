@@ -1,6 +1,7 @@
 package com.justagoodpizza.lumaclock.ui.components
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -129,7 +130,7 @@ fun LaunchAnimation(
     val overlayScale = remember { Animatable(1f) }
     LaunchedEffect(exiting) {
         if (exiting) {
-            val exitSpec = if (skipped) {
+            val exitSpec: AnimationSpec<Float> = if (skipped) {
                 tween(durationMillis = 150, easing = StrongEaseOut)
             } else {
                 tween(durationMillis = 280, easing = StrongEaseInOut)

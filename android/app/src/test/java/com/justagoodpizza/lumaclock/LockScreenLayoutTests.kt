@@ -164,12 +164,12 @@ class LockScreenLayoutTests {
         )
 
         assertEquals(
-            LockScreenLayout.DEVELOPER_SCALE_RANGE.end,
+            LockScreenLayout.DEVELOPER_SCALE_MAX,
             layout.developerDigitalScale,
             0.0001f
         )
         assertEquals(
-            LockScreenLayout.DEVELOPER_SCALE_RANGE.start,
+            LockScreenLayout.DEVELOPER_SCALE_MIN,
             layout.developerAnalogScale,
             0.0001f
         )

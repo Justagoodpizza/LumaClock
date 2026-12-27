@@ -431,7 +431,7 @@ private fun LockWeatherPanel(
             snapshot != null -> {
                 LockConditions(snapshot, theme, usesFahrenheit, layout, isWide, innerWidth, density)
                 LockFeelsAndRange(snapshot, theme, usesFahrenheit, isWide, fontScale, density)
-                LockMetricsGrid(snapshot, theme, uses24Hour, isWide, fontScale, density)
+                LockMetricsGrid(snapshot, theme, uses24Hour, usesFahrenheit, isWide, fontScale, density)
                 weather.errorMessage?.let { message ->
                     Text(
                         text = message,
@@ -639,6 +639,7 @@ private fun LockMetricsGrid(
     snapshot: WeatherSnapshot,
     theme: ClockTheme,
     uses24Hour: Boolean,
+    usesFahrenheit: Boolean,
     isWide: Boolean,
     fontScale: Float,
     density: Density
@@ -647,7 +648,7 @@ private fun LockMetricsGrid(
         LockMetric(R.drawable.ic_drop, "${snapshot.humidity}%", "HUMIDITY", fontScale, theme, density),
         LockMetric(
             R.drawable.ic_wind,
-            WeatherUnits.wind(snapshot.windKph, usesFahrenheit = usesFahrenheit),
+            WeatherUnits.wind(snapshot.windKph, usesFahrenheit),
             "WIND", fontScale, theme, density
         ),
         LockMetric(

@@ -1,8 +1,5 @@
 package com.justagoodpizza.lumaclock.model
 
-import kotlin.math.max
-import kotlin.math.min
-
 /**
  * User-adjustable layout for the Lock Screen view. Persisted via SharedPreferences.
  * Mirrors the iOS LockScreenLayout.
@@ -54,7 +51,11 @@ data class LockScreenLayout(
      * The settings sheet sliders must stay in sync with this range.
      */
     companion object {
-        val DEVELOPER_SCALE_RANGE: ClosedFloatingPointRange<Float> = 0.5f..2.0f
+        const val DEVELOPER_SCALE_MIN = 0.5f
+        const val DEVELOPER_SCALE_MAX = 2.0f
+
+        val DEVELOPER_SCALE_RANGE: ClosedFloatingPointRange<Float> =
+            DEVELOPER_SCALE_MIN..DEVELOPER_SCALE_MAX
 
         val DEFAULT = LockScreenLayout(
             clockSide = ClockSide.LEFT,
@@ -92,7 +93,7 @@ data class LockScreenLayout(
         )
 
         private fun clampScale(scale: Float): Float =
-            min(max(scale, DEVELOPER_SCALE_RANGE.start), DEVELOPER_SCALE_RANGE.end)
+            scale.coerceIn(DEVELOPER_SCALE_MIN, DEVELOPER_SCALE_MAX)
     }
 
     /** Scales applied to the built-in size math. In developer mode each tier collapses to its slider value. */

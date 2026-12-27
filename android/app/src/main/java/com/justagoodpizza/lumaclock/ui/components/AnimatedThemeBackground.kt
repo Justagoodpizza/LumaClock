@@ -2,6 +2,7 @@ package com.justagoodpizza.lumaclock.ui.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -17,8 +18,8 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -132,7 +133,7 @@ private fun orb(
                     (cy - radius).roundToInt()
                 )
             }
-            .size(Size(size, size))
+            .size(with(LocalDensity.current) { size.toDp() })
             .background(
                 shape = CircleShape,
                 brush = Brush.radialGradient(
